@@ -1,0 +1,21 @@
+{
+  "_comment": "Expected output of the schema-validation gate (05-excel-specification.md) for each sample. The gate runs FIRST on every uploaded file; a pass goes straight to the production importer in the secure zone, a fail routes to the obfuscator (07-ferpa-security.md) — never to an LLM.",
+  "oas_active_schema": {
+    "required_columns": ["VUNetID", "Course", "Semester", "Grade"],
+    "optional_columns": ["Section", "Overall GPA"]
+  },
+  "oas_grades_2025_good.csv": {
+    "schema_validates": true,
+    "missing_required_columns": [],
+    "unexpected_columns": [],
+    "routes_to": "production importer (oas_2025) in the SECURE zone"
+  },
+  "oas_grades_2026_drift.csv": {
+    "schema_validates": false,
+    "missing_required_columns": ["VUNetID", "Course", "Grade"],
+    "missing_optional_columns": ["Section", "Overall GPA"],
+    "unexpected_columns": ["NetID", "Catalog Nbr", "Final Grade", "Cumulative GPA", "SSN"],
+    "routes_to": "obfuscator -> obfuscated sample -> non-FERPA diagnosis -> propose oas_2026 importer -> run ONLY in the secure zone",
+    "note": "OAS 'filtered it differently' (the real incident): identifier + grade + GPA columns renamed, Section dropped, and an unexpected SSN column added. The unexpected SSN column is exactly why the obfuscator must scrub unknown columns by DEFAULT, not just a fixed PII allowlist."
+  }
+}

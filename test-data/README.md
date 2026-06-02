@@ -4,7 +4,8 @@ Test fixtures for the matching pipeline. Real F24 data is not yet available; use
 
 ## Contents
 
-- `synthetic-f24/` — small, hand-designed scenario. 3 courses, 8 students. Round 1 has 5 expected placements (`ground-truth-assignments.csv`); Round 2 applies a decline (`declines.csv`) and expects a backfill (`ground-truth-declines.csv`). Exercises returning-grader pre-process, `do_not_hire`, rank-3 exclusion, single-choice student, tiebreaker (no previous-grader factor), faculty-proposing GS rejection, an undergraduate grader, and the **offer/decline re-match loop**. See `synthetic-f24/scenario.md` for the full rationale.
+- `synthetic-f24/` — small, hand-designed scenario for the **matcher**. 3 courses, 8 students. Round 1 has 5 expected placements (`ground-truth-assignments.csv`); Round 2 applies a decline (`declines.csv`) and expects a backfill (`ground-truth-declines.csv`). Exercises returning-grader pre-process, `do_not_hire`, rank-3 exclusion, single-choice student, tiebreaker (no previous-grader factor), faculty-proposing GS rejection, an undergraduate grader, and the **offer/decline re-match loop**. See `synthetic-f24/scenario.md`.
+- `import-drift/` — fixtures for the **import layer**: a well-formed OAS export, a drifted one that fails the schema-validation gate, and a runnable reference obfuscator that produces the safe sample for the two-zone (secure/unsecure) flow. Exercises the most FERPA-sensitive code path. See `import-drift/README.md`.
 
 ## Format
 
