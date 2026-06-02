@@ -1,0 +1,11 @@
+semester,course,vunetid,faculty_rank,notes
+F24,2212,bob2,1,Strong analytical skills
+F24,2212,eve5,1,Excellent in proofs
+F24,3250,bob2,1,Good fit
+F24,3250,carla3,1,Top of class
+F24,3250,david4,2,Acceptable
+F24,3250,frank6,2,Acceptable (will be excluded by do_not_hire)
+F24,3250,greta7,3,Not suitable for this role
+F24,3250,henry8,2,Acceptable backup
+F24,3251,carla3,1,Excellent
+F24,3251,david4,1,Strong design intuition

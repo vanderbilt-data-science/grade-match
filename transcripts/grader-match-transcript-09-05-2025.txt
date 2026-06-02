@@ -1,0 +1,1305 @@
+All right, so, okay, so, um, and just to, not to rehash everything, but a little bit.
+
+Um, just so I can sort of get my arms around everything.
+
+So you have a custom design greater solution, and tell me if I'm getting this right.
+
+Yeah.
+
+You have a greater matching solution, where you handle everything from, here, the courses that need to be taught, and here are the requirements for the graders and for the TA.
+
+So is there just graters?
+
+Just grazers.
+
+Just grazers.
+
+Only graders, hourly graders...
+
+Undergraduate inmasters.
+
+Undergraduates and masters.
+
+Yeah, we take masters.
+
+For four classes, and you have the number of graders are allowed for each class...
+
+Yeah.
+
+And then for each class, you have requirements for those graders.
+
+They must have either taken the class or be in the class, but the requirements can change depending on which class it is.
+
+True.
+
+So the first step is, you collect that, and then you put out applications.
+
+The applications, the students fill out, and is it in Kwali?
+
+Correct.
+
+Yeah.
+
+So it's in Kwale.
+
+They put their name, they put their information, and ideally, it will pre populate those things that they are currently qualified to actually join and to do.
+
+You ran into a problem last year because you put out the application before they were done, grades were given.
+
+And so they didn't show up kind of a pain.
+
+So they fill all that in.
+
+That information ought to flow into a centralized place.
+
+Yes.
+
+So you want to have that, and all of this needs to be FRPA compliant. Because they're putting their grades in.
+
+Yeah.
+
+No, it was somebody's putting that, they're not.
+
+Okay, their grades will be coming in.
+
+Correct.
+
+So, maybe...
+
+But still, they have their contact information.
+
+Yeah, they're fine.
+
+Yeah, so still for...
+
+Comedy in.
+
+Okay, great.
+
+Now when it's here, now you need to do the matching.
+
+Simon, you mentioned the happy the happy marriage.
+
+Happy marriage problem.
+
+Stable matching problems.
+
+And which you both knew, right?
+
+We don't call it marriage anymore.
+
+Oh, yeah.
+
+Oh, okay.
+
+So, but is the algorithm to actually match their first, second, third with what they're qualified to do across everything?
+
+So really, ideally, you would have that be part of it.
+
+Then you would send out a list of all possible or just the chosen to the instructor.
+
+All possible.
+
+All possible?
+
+Yeah, so we're not gonna do the matching till we get the faculty stuff back.
+
+You can't do the matching until you actually, so you send every...
+
+So information comes in, deadline is reached.
+
+You send up to all the instructors and you say, you choose who your preferred are.
+
+Then you get the information back.
+
+Then you do happy match, you make the match, you double check the match to make sure there's nothing.
+
+And at the same time, when you're doing, you also have the do not hire list.
+
+Yeah, the any sort of things that are important.
+
+They're not mature enough?
+
+Then you make the match, and then you send out.
+
+Um, uh, do you need to sort of post that someplace?
+
+Does that need to go into any other system once that's all done?
+
+Or is it just notifying?
+
+Once we get the applicants in, we do all of the matching, the professors are happy with their match.
+
+We will go ahead and send out the offers to the students.
+
+Okay, so now sending out the offers.
+
+The whole offer system is in here, too.
+
+Right?
+
+So the offer system, which is, it lists the name, it lists what's gonna be happening, who they are, the contact information, everything they need.
+
+And then we actually keep an employment record in here.
+
+We do have a...
+
+And they can decline.
+
+Yeah, they get decline.
+
+So if they decline, then you need to go back and sort of rerun, decline it in the system, rerun to find them a new person.
+
+Oh, yeah.
+
+So there's that iterative thing as they're declining or accepting.
+
+Okay.
+
+And then we keep, we have an interface that we can look at to see, oh, they've graded forever before, they've graded these classes before.
+
+So we just keep, uh, kind of an employment record.
+
+Yeah, we can see if they created it in spring of '24, follow 24...
+
+So you have all that, of course, data.
+
+So, the separate data. In the table. Where you have that.
+
+Does that play a role in matching?
+
+Um, it...
+
+Not, not really.
+
+It can be very helpful depending on the student.
+
+Typically, uh, if a student had already graded for a course and uh, we we kind of do 2 separate applications, essentially.
+
+So the one we've have been describing is really just for new graders.
+
+For new graders, for returning graders, it's fairly much simpler process.
+
+It's kind of we use like a red cat form and set it out to because that is one of the.. Happen prior to and do you close that up prior to?
+
+Yes, yes.
+
+Okay.
+
+We finished that off.
+
+What do you want to teach?
+
+Yeah, do you want to stay?
+
+Something new?
+
+Kind of cool.
+
+Because we give them preference.
+
+Okay.
+
+And then that whole process precedes this other process.
+
+Correct, right.
+
+And so that reduces...
+
+So, this process doesn't change.. Or reduces the number of open slots.
+
+Correct.
+
+And then you move forward.
+
+Okay, so separate process where things are, the available classes just is reduced.
+
+There's another step in there, when the students first apply, before it goes out to the faculty...
+
+Yep.
+
+Um, Carter takes it to, uh, OAS to get the grades and the GPAs.
+
+They say, this is what we need.
+
+We need all these grades.
+
+And to make it easy on them, every semester, they dump just all of the grades and all of the GPAs, even though we might have had it from a year ago, and we only need a little bit more.
+
+Can you just grab that one more time, and what?
+
+Yeah, literally, when he has the list of everybody who's applied.
+
+Yes.
+
+He sends that list to OAS.
+
+For the Matty's office.
+
+Yeah, they were turning greater.
+
+They were not judged or anything.
+
+Okay, now is this the returning graders or the new graders?
+
+No.
+
+Okay, so you have the new graders, you get the full list of all of them, and they're great.
+
+We asked for their grades in any computer science class, and they're overall GPS.
+
+Got it.
+
+Okay.
+
+And he gets that back, feeds that in.
+
+Yes Now we have this nice look at each person, and that goes out to the faculty.
+
+They can see the GPA, overall, agreed in the course...
+
+With no real match other than...
+
+Yeah, no match has been done yet.
+
+Just the list of, say, $3,250.
+
+Yeah.
+
+All of these graders had selected either their first, second, or third choice that they won a grade for 3,250.
+
+Got it.
+
+They all get put to that.
+
+They all get put into that 3250.
+
+Got it.
+
+Julie will look at her applicants.
+
+Got it, and then she will rank who she believes to be.
+
+No, I can see their grades.
+
+So now, the information that you collect from the faculty is ranking, do they also see that it was first, second, third?
+
+Just curious.
+
+That the student won a first, second, third?
+
+Don't think so.
+
+I think I'd done that once, but not really.
+
+Okay, not really.
+
+Okay.
+
+But I will definitely provide all of them just in case 22, 12, maybe loses a greater, and one of the 3250 needs to get ready.
+
+It's very interchangeable.
+
+Those those tough ones.
+
+So that may involve human interaction, that level.
+
+Maybe.
+
+But if you have a system that can just redo and say, hey, these are locked.
+
+But redo on, you know, and make suggestions about what could be done.
+
+And even, and this is way down the road, I know, but one of the main, one of the many reasons I wanted to build this initial system was to create screens that were easily, uh, good HCI, you know, the kid that, um, um, we could interact with easily.
+
+You know, it's a good HCI for.. For us.
+
+For you...
+
+We're moving someone.
+
+Okay, so that almost is a different problem, then, right?
+
+Yeah.
+
+Moving someone, optimizing after everything's been locked in.
+
+Yeah, after everything's done, and you want to interact with what's been done.
+
+That' right.
+
+We were interacting with huge spreadsheets.
+
+Which you had to keep track of everything.
+
+We want exactly.
+
+We just...
+
+So it made it a little bit easier to interact with.
+
+Yeah.
+
+So, I would say, okay, so, that's almost, like, a third one that is right?
+
+What, what?
+
+Because you have an interface right now, but, like, what would be the ideal interaction?
+
+So that may be a 3rd thing to sort of describe.
+
+You don't have to do it right now, but like if you guys any kind of, and don't even think about interface.
+
+What information do you need in order to do the easiest possible corrective action for that?
+
+Yeah.
+
+Yeah.
+
+Yeah.
+
+Yeah.
+
+Which, I mean, we can look at what we currently have and say, yeah, it'd be great if it had one more thing.
+
+Like we added a notes feature a year ago.
+
+Yeah, okay, yeah, just different little things.
+
+So we've been updating it as we go.
+
+Okay.
+
+This is great.
+
+It's a lot.
+
+No, it does.
+
+But what's great, though, is that you have it well described, and you know what you want.
+
+Yes Yeah, because that's big as this problem. Years, yeah.
+
+We been doing it for a couple of years.
+
+We know what we want.
+
+So, okay.
+
+Uh...
+
+AI coding agents have progressed remarkably.
+
+Mm hmm.
+
+So, uh, Jules, for example, has been working on, um, uh, with Claude Code or...
+
+And if you're familiar with plot code, just a bit.
+
+And right now, when you work with Claude Code, you know, you have to go in, and it's highly interactive.
+
+Oh, that's not quite right.
+
+What I meant.
+
+But it turns out that if you're able to have sufficiently rich descriptions, and tests, and ideally test, you know, unit tests, sure, those are great, but also tests, Gotcha.
+
+Around, as I was talking about.
+
+So, for this kind of a student, this is what ought to happen.
+
+If, you know, in this case, it ought to flow through in this way, and you ought to see the same student that you started with in this place.
+
+Yeah.
+
+But, you know, think about sort of all of those and could either be with actual data or not, right?
+
+It could just be, this needs to be true of the data.
+
+Right?
+
+Mm-hmm.
+
+So it turns out if you have those, then clawed code becomes Pretty much autonomous.
+
+Okay.
+
+As a matter of fact, Jules is now using Claude code as an entirely autonomous agent.
+
+Okay.
+
+So he has a totally different interface.
+
+Hey, I'm interested in, in getting, in answering this kind of question.
+
+Uh, and the data is in snowflake.
+
+I don't know what the tables are, and this is, like, directly hitting snowflake.
+
+I don't know what the tables are.
+
+But here's the question I want to answer. From Snowflake.
+
+And the agent goes off, codes up, tests, runs, because he has these long testing descriptions because, you know, his background is software engineering.
+
+Right.
+
+So he has these immensely long prompts, and it turns out, with those long prompts, and with an understanding of what you're trying to solve, that it can absolutely autonomously go and solve the problem of how to hit snowflake.
+
+It has a description of what the API is.
+
+Yeah.
+
+Here are the tables that should be, here are the five tables that I'm going to need in order to answer this question.
+
+Right?
+
+Now, keep in mind, he's doing this for interactive problem solving.
+
+Right.
+
+Like, nothing was written.. Before I asked this question.
+
+Yeah.
+
+So now to take a problem like this.
+
+Yeah.
+
+Where you also have it similarly well described, but now you want to develop a system which you will rerun.
+
+Right, yes.
+
+If you can do that you can definitely do this.
+
+No.
+
+I have slightly worked with Claude in a different sense, because I'm moving out of this role, anyway.
+
+Claude, code or Claude?
+
+Claude, but I was having it code something.
+
+Okay, which is which is a different, just so you know, is a very different kind of environment.
+
+Okay.
+
+Claude code is an ancient that runs within your computer.
+
+Okay.
+
+So, clod code is actually, actually, you can access it and do an access and access anyways, in the command line interface.
+
+Okay.
+
+So you say, uh, and ideally, and we'll talk about this too, but you have a project that you've described, you have issues that you've described, and you say, let's work issue number one.
+
+Go through, and then it goes through, it's actually going grading, creating code, running the tests, and then it comes back to you and says, okay, now it's running and it pass all the tests.
+
+Would you like to review the code?
+
+And you can run that within access, you said?
+
+Well, this is, we'll talk sort of about what the text act looks like.
+
+Yeah.
+
+But, um, but just know, highly confident coding, agent.
+
+But it's very different from, I'm interacting with Claude.
+
+And it wrote me code, I'm going to copy and paste it.
+
+And it didn't work.
+
+That did into something.
+
+And then I'm going to copy and paste the error back.
+
+I mean, I'm gonna think about that as being a closed loop.
+
+Okay.
+
+You've described all the tests, you've described what you want to have, and it is coding, oop didn't work.
+
+You don't see that.
+
+Didn't work.
+
+Okay, not work.
+
+Okay, now it's not passing, test number seven.
+
+Or going through.
+
+Okay, now passes number seven.
+
+Sounds like what we do every summer.
+
+Right, exactly.
+
+Okay, now it's passing.
+
+Can we do every summer?
+
+Great, now it's passing another test.
+
+Now, let's go ahead, and now, let's do, okay, now we're doing a review.
+
+Do I do a security review?
+
+Does this actually make all FRPO requirements?
+
+No.
+
+Part of the solution was that I had an email. Can't do that.
+
+All right, redo.
+
+So think about it going through all the requirements.
+
+And then returning to and say, here is my solution.
+
+Yeah.
+
+That's where we are now with coding, which is very different from experience.
+
+So, um, but you're going to a different role?
+
+Well, I kind of like the financial coordinator.
+
+Oh, okay, department now.
+
+I know, but does she build, well, one of the things that precipitated this is, as he's moving into this bigger role, Chad is coming in, and I dare not hand this off to anyone else.
+
+It's, you know, it's so fragile, which I know is the way to write software.
+
+So, now, this is, and now, the other thing is, like, one of the checks is, okay, it works, it passes for, is it robust?
+
+Yes.
+
+Is it following best engineering practices?
+
+To hand it off.
+
+And technically, I should have handed this off to Graham a long time ago.
+
+Yeah, it's really nice.
+
+You kill me.
+
+We both have moved jobs.
+
+Yeah, we were still doing it.
+
+That's right.
+
+And other people, why?
+
+Why are you still doing this?
+
+Yeah, because I'm embarrassed to show anybody.
+
+We're still texting, like, at 8 AM.
+
+Yes.
+
+And not even in our same roles. Hilarious.
+
+Been there.
+
+I did a favor for a friend 17 years ago.
+
+I built him a back end.
+
+So he could actually, he's a writer.
+
+He has like 7000 articles. You want them all online in PDF, searchable, and, you know, the different areas.
+
+This is Michael Gilds.com.
+
+Here is what I've written.
+
+I've written for all these different magazines.
+
+Every year.
+
+So do you have any, and I even know, you know, it's like, hey, you want to hang out?
+
+That's one thing.
+
+But he says, so, like, I know.
+
+Do you have any red?
+
+I know exactly what you're going to ask me.
+
+You're gonna ask me to re-factor the code again, because I didn't do it.
+
+It was okay.
+
+Exactly.
+
+This thing worked when you were in a hurry.
+
+So what I did was, as soon as Claude Code came out, I said, So, you have time this weekend?
+
+Because we're rewriting this.
+
+And I'm showing you how to do it.
+
+Because I'm never.. Ever.
+
+He's not a coder.
+
+Yeah.
+
+But I said, but we're gonna do this, so I will never...
+
+Don't record that.
+
+Ever touch this again.
+
+And so, um, it worked.
+
+It refactored it into a modern framework because I had, this is what it should look like when it gets done.
+
+That's what I'm going to suggest that we do here.
+
+Okay.
+
+That we actually take what you know...
+
+Yeah And even take, you know, the previous runs.
+
+You could take the previous runs.
+
+So here's an overall test.
+
+Here's everything we had last year.
+
+Ah.
+
+And this is where I did it up.
+
+Oh, wow, yeah.
+
+Like an end.
+
+So the final end test is, can you recreate last year within bounds?
+
+It meets all the requirements.
+
+Are the people going to be in the same place?
+
+No, because now you're going to be using to be happy.
+
+What do we call it now?
+
+Happy.
+
+Oh, the, oh, now we call it, um, the Stable Matri Practle.
+
+The stable matching product.
+
+Yeah, we use employers and employees.
+
+Oh, yeah.
+
+But my slides still have M and W as the two groups.
+
+Men and women.
+
+But, you know, does it have to be stable?
+
+Mm.
+
+No, I mean, well, that is fine.
+
+That is finite problem.
+
+I mean, it's Yeah, it's kind of like, because they're gonna be things in their, like, what they chose, right?
+
+So it's got to be, really doesn't meet all.
+
+And really, it's gonna be, doesn't meet all our requirements. Is what it is.
+
+So what will this end up?
+
+So then what vehicle will ultimately...
+
+Power this?
+
+Yeah.
+
+So I think that we ask.
+
+Okay.
+
+So, it turns out, GPT 5, for all the issues, that it has, and it does have some is really good at coming up with documentation and with project plans, that then, clawed code is really good at following.
+
+Mm hmm.
+
+So it's a blue match of both.
+
+So do you have documents now, or if we want, we can create them just from our conversation here?
+
+To see if we can come up with suggested tech stacks.
+
+So let me ask you this.
+
+Is there anything else we should know?
+
+About what you use?
+
+So, right now, you're currently using, um, uh, you're using access for it.
+
+But really what you need to have is running in a secure way.
+
+Do you want it running on like an AWS instance?
+
+Is it okay if you're running on someone's who's, where's it running right now?
+
+Not not much.
+
+Hmm?
+
+Where's it running right now?
+
+It's on a network drive out there that, you know, a Vanderbilt one that, um...
+
+Right.
+
+We can both get two.
+
+Yeah, it should be.
+
+Other than that...
+
+But where is it, where does it run when you run the matching?
+
+Where does it run?
+
+Audio laptop?
+
+Oh, the laptops.
+
+Yeah, on our little baby.
+
+Okay, so you might want to move away from running a new laptops, because then that keeps you from handing it off.
+
+Yeah.
+
+Really, you need to be able to hand the sign off to somebody and say, You log into this, and you run it.
+
+Right.
+
+And I think what's also extremely difficult about this is that it really just, it's access, so it runs on windows.
+
+So generally...
+
+I literally have to...
+
+Keep in mind, you're gonna be.. Freed.
+
+Yeah, from if access is where to go, you know what I mean?
+
+So, what would some of the upper level requirements be?
+
+Would you want it to be able to run elsewhere?
+
+Do you want it to run on a laptop, or do you want it to run elsewhere so you can say sign into this?
+
+Um, I think that would be extremely helpful.
+
+Um, I just know that with Julie, she usually uses a Mac.
+
+And so whenever I need help, she has to go charge up her job.
+
+Definitely get my notes.
+
+And so, and Graham also uses a Mac, as most professors do, and he doesn't he doesn't even have a Windows.
+
+So this is, it really needs, it really needs to not be on laptop.
+
+It really should be.
+
+And we do have Furp compilant, compliant, you know, AWS.
+
+We absolutely have that.
+
+Yeah, so if, I mean, if running it, if running the entire thing out there somewhere is a problem, we'll figure out how to get down onto the laptop.
+
+Because it's not that it's physically large, and, oh, my laptop can hardly do.
+
+Yeah, but why?
+
+I mean, we would need So the cool thing is, yeah, then the issues are, how do you go from there to get to Kwali and stuff like that?
+
+But that's all stuff that can be.
+
+Yeah, I mean, the only feed right now.
+
+It's a big old spreadsheet.
+
+And we clean it up and, you know, and we bring it in as an Excel spreadsheet, clean it up and feed it into excess, phys, uh, manually.
+
+Yeah.
+
+Oh.
+
+Okay, yeah, seat?
+
+All right, and all that can absolutely be.
+
+Okay.
+
+Okay.
+
+And that is...
+
+Yes, absolutely.
+
+Okay, and all right.
+
+This is still good.
+
+Yeah.
+
+And I think the way to do it, I think a robust text act would probably be something running on AWS, whether it is just a container, which is doing this, or services in AWS, which are for for compliant.
+
+Yeah.
+
+You know, and are within the university, and there exists ties to all the other direct ties to Kawali.
+
+Red cap, there are ways to do it.
+
+Yeah, do we have red cap anymore?
+
+We do have red cap, and I've been told.. To really use Red Cat for, um, just simple stuff, like our returning grader hiring.
+
+Okay.
+
+Or then I'll do like another grating kind of survey that says, congratulations, you've been offered a position.
+
+Oh, yeah, are you gonna take it?
+
+Yeah, do you want to accept or deny?
+
+So I will so instead of getting 150 emails saying, yeah, I accept.
+
+I just give them a week to decide whether they want to accept their position to whatever course they were offered. Then I will download that and say, okay, these are all the people that wanted to.
+
+So we use Red Cat for simple...
+
+Okay, so but red cap is there, so that could be part of the automation, too.
+
+Yeah.
+
+So, okay, go and prepare, use this.
+
+Maybe, maybe even update the, you know, the form to reflect, you know, the current dates.
+
+Yep, yep, yep.
+
+So, oh, and that's the other thing.
+
+You run this every fall and every spring?
+
+Yes.
+
+Okay, great.
+
+The other thing is, we try to stay on the down low.
+
+So we try not to connect to too many places where you have to ask for permission, because the one year that we started asking for permission, where I was looking for somebody to help us build this, It raised a lot of alarm bells, like...
+
+But we were running a hiring system outside of HR, you know, using GPAs.
+
+I mean, you know, and when you think about it, it's probably a little shifty.
+
+Like, we have no training, you're right.
+
+You know, so we have to be careful that we don't.
+
+But you could also do it on the up and up.
+
+I'm afraid they wouldn't let us do it.
+
+I'm afraid it would go to HR at that point, and we wouldn't do it anymore.
+
+Because, really, we're hiring people, which means we have to be, you know, compliant with all the federal regulations and...
+
+But if you have...
+
+You're able to...
+
+Got it.
+
+All that kind of stuff.
+
+And if I'm not mistaken, just talking with, like, biology, for example, who only hires 12 people a year, but still, you know, they run their own.
+
+Like, everybody runs their room, but ours is so big compared to anyone else.
+
+Well, you could certainly do it FRPA compliant.
+
+Yes.
+
+So end to end, you can absolutely be and not even have a wonder about that.
+
+So that could be.. A bit of a fight to get the grades in the fight.
+
+And you can do VUIT to get their blessing that the system is, because if any element isn't working, it's no skin off your back.
+
+You're like, Hey, VUIT failed this, now refactor this.
+
+And so we go around or we do this in a different way.
+
+And 5 minutes later, you have your solution.
+
+Yeah.
+
+Right?
+
+So that's so you can refactor.
+
+For the HR, that would be up to you, but, you know, if they have all these requirements, well, you must ask this, must not ask this, you must give this much time.
+
+You could, it's just a matter of refactoring.
+
+All this turns into a repo first.
+
+Yeah.
+
+And then all these are issues in the repo, and then you ask for refactoring to account for those problems.
+
+Yeah, but HR is up to you.
+
+That's a you decision.
+
+I don't know where HR really stands on this position because, I mean, we have a very large group, and they are aware of this.
+
+Yeah.
+
+They have been aware of this since we started this.
+
+Yeah.
+
+And so they understand where you're hiring 150 people.
+
+Okay, great.
+
+And so that may not be as much of a problem as you.
+
+We go through the I 9 processes.
+
+We do.
+
+Okay, yeah, yeah.
+
+So I also take care of a lot of that backend stuff.
+
+Okay.
+
+Yeah, sorry, Dan, email me.
+
+It's just every now and then some random person finds out what they're doing, and then they want everything.
+
+Absolutely. And the nice thing is, you can point to, and now you'll have documentation.
+
+You'll have a repo to point to and say, you want to talk about, you want to talk about HR requirements.
+
+It all right here.
+
+Yeah.
+
+And it's all documented and you can all get it right there.
+
+Exactly.
+
+So we can absolutely do that.
+
+Hello, Sarah.
+
+Could I make some, uh, quick introductions?
+
+Yeah.
+
+Would you mind?
+
+Okay, great.
+
+And how do the call go?
+
+Does it sound good?
+
+Yeah, uh, yeah, he uh, he's in, so...
+
+Great.
+
+Oh, fantastic.
+
+Congratulations.
+
+This is Sarah Nagi.
+
+So, Sarah was a founder of Sikh AI.
+
+Just, like, 3 months ago, you're required by IBM.
+
+So new IBMer as well.
+
+Nice.
+
+What?
+
+Oh, fantastic.
+
+No, it's great because we, you know, we literally acquired three months ago.
+
+That's crazy.
+
+I mean, we moved so fast to, like, right when I joined, a bunch of people kept coming up to me saying, like, can you can you work on a capstone project for AI agents?
+
+You know, Vanderbilt.
+
+I was like, um, yeah.
+
+And I mean, I can't believe how fast we were when we moved.
+
+I know.
+
+That's awesome.
+
+So actually, today is a soft launch.
+
+Nice.
+
+So this is the that event at noon that we're having in the, so we have 59 people signed up, probably more now.
+
+Yay.
+
+And yeah, so it's going to be undergraduate, so it can be graduate students, and we're all going to sort of hear about sort of what the idea is and, yeah, then we're going to get started.
+
+Congratulations.
+
+That's awesome.
+
+Yeah.
+
+Thank you.
+
+So would you mind introducing yourself?
+
+Oh, Julie Johnson.
+
+I'm with the College of Connecticut Computer now.
+
+I'm a computer science professor, and now the associate dean for Academic Affairs.
+
+Hey, I am Carter Connolly.
+
+I'm the CS financial coordinator.
+
+A lot of stuff, but used to be undergraduate coordinator.
+
+I know you've worked closely with you.
+
+Yeah, and now we're trying to get out of the mesh.
+
+Yeah, pretty much.
+
+And Simon?
+
+I'm Simon.
+
+I'm Simon Lupin.
+
+New hire in the College of Connect computing, teaching data science at the moment.
+
+Data science undergraduate courses?
+
+Yeah.
+
+So, and this is this is what this is what AI Fridays look like.
+
+So Charot, Bell, Professor Bell, introduced you to her in just one moment, is out there talking to other groups of students.
+
+And here we have, I might call this the shoemaker's dilemma, right?
+
+Sure.
+
+Where you have these CS professors who built something to solve a problem of like assigning 150 graders and they're like, if we need to refactor.
+
+Yeah.
+
+Should we give it to someone else to use?
+
+That's right.
+
+You don't like keep using it.
+
+We want somebody else to do our job.
+
+So, it's just talking about Claude code, and they have all this descriptions and ideas for tests and all this.
+
+I'm just about to say, we're gonna use I think what I'm gonna do is I'm gonna do GPT 5 to actually come up with the requirements, and the suggestions, and the text stacks suggestion.
+
+It seems like it does a really good job with that, then swap over to Claude.
+
+Yeah.
+
+I think it makes sense, yeah.
+
+Do you have, do you have other, or what's, what's sort of your thinking about using clawed sort of end to end?
+
+For the, like the PRD, it seems like GPT 5 is just good?
+
+Added, but...
+
+I don't know.
+
+It's interesting.
+
+You know, I feel like everybody has their own preferences for some reason.
+
+Yeah.
+
+Um, I wonder if it just depends on what you're working on because, um, I have not found GBD 5 or any open AI products to be that helpful.
+
+They are, and they got squirrely.
+
+They, I mean, especially with the deep, with the, with the, uh, the extended thinking, you know, yeah, it gets fine, but it starts out...
+
+I don't know, I just feel like it's given, like, not, like, sometimes I used to think it was the best at deep research and, like, higher level, like, planning and, like, planning a project.
+
+Yeah.
+
+But recently it's given me just like some bad recommendations.
+
+Yes.
+
+Yeah, ever since the move to, for me, ever since it moved to GP to GPT 5.
+
+I miss 03.
+
+I was able to do some decent stuff with 03 with, like, non-Vermanian mathematics.
+
+So that would be my area. Of, you know, and.
+
+Why is that your area?
+
+And it was good.
+
+And now it's like...
+
+Yeah.
+
+It's disappointing.
+
+I guess to be fair, actually, it's given me some good recommendations too, but it's I wouldn't trust it on its own.
+
+I feel like I need to backcheck it manually, maybe get like a 2nd opinion.
+
+Yeah.
+
+A different AI.
+
+That's very similar to what, yeah.
+
+For coding, I think it's okay. Okay.
+
+I think Claude 4.one Opus is the best.
+
+Like, yeah.
+
+That's the one.
+
+That's like the CTO level.
+
+That's the one I'll ask, you know, to like, for CTO level things, for like engineer level things, I'll work with like JP for 5 or like.
+
+Really?
+
+Sonic four.
+
+Okay, yeah.
+
+Right.
+
+Yeah, yeah, yeah.
+
+Exactly.
+
+Yeah.
+
+Yeah, but the opus for one, extended thinking, especially, is just like, That's next level, I think.
+
+Absolutely, compared to everything. Else That's right, yeah.
+
+That's why I have the max plan, $200 a month.
+
+Oh, there you go.
+
+Absolutely.
+
+Everything.
+
+Well, um, uh, so I think what we're gonna do then, let's go ahead and start.
+
+I'm gonna suggest that we start with the repub.
+
+Because you don't have a roof, do you?
+
+I don't even know what that is.
+
+The, of what happened last year, what happened last year?
+
+A repository for all of the code and everything.
+
+Oh, yeah.
+
+Now, it's all...
+
+Do you...
+
+Actually, I...
+
+It'll look like.
+
+It all database.
+
+Do you have a GitHub repository with...?
+
+No, no, no, no.
+
+That's what we're gonna start with.
+
+All right, if...
+
+See the shoemaker, is this gonna, like...
+
+We tell other people.
+
+Yeah.
+
+You know, but it's, but it comes to us, it's like, I'm just gonna do it.
+
+What I got is a bunch of, 'cause at one point, I did finally just ask, good old chat.
+
+Well, let's swing over here.
+
+And, uh...
+
+Tell me what's in your database.
+
+I don't want to tell you something.
+
+Okay, I'm going to...
+
+I have the back end.
+
+Okay, great.
+
+I'm gonna go ahead and stop the... 

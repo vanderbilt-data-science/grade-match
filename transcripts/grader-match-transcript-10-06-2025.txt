@@ -1,0 +1,2371 @@
+If we're allowed to back end in a red cap or koala, that would be fine.
+
+Red Cat is returning graders, koali is new graders.
+
+Correct.
+
+For new applicants.
+
+So, red cap, for old graters.
+
+Yeah.
+
+Uh, you know, or a koale.
+
+Wally from new.
+
+New applicants.
+
+Mm hmm.
+
+Okay, great.
+
+Okay, great.
+
+Anything else that you can sort of see here?
+
+Yeah, I know. Looks great.
+
+Okay.
+
+Um, yeah, and we actually are a dude.
+
+Okay.
+
+So, all right.
+
+Okay.
+
+Uh, I wouldn't say, assess the process as described.
+
+Yeah.
+
+Uh, and make suggestions.
+
+Yep. That we will review.
+
+Okay, and then we'll assess the technical approach.
+
+Okay.
+
+But first, we're gonna do processes, see if there's anything in the process that might be optimizable.
+
+Mm hmm.
+
+Oh, wait.
+
+This is not giving me an assessment, though.
+
+Okay, current.
+
+Yeah, that's current, so we're good on that.
+
+I don't want the whole thing again, though.
+
+Oh, because it's just correcting.
+
+Yeah.
+
+So it's correcting.
+
+Okay, fine.
+
+It's burning my tokens.
+
+I don't want it to be using all my tokens here.
+
+Mm-hmm.
+
+There we go.
+
+There you go.
+
+Uh, yeah.
+
+Mm-hmm.
+
+So, 0 my god. Inefficiency.
+
+Are you doing this?
+
+Yeah, oh, yeah.
+
+We're doing a lot.
+
+When you actually get the spreadsheet, you can't just dump it in there.
+
+First, you gotta...
+
+See, but now you can.
+
+Yeah, yeah.
+
+Now you can, right?
+
+Because, but, but, and really, this is, this is since our last meeting, now with Claude 4.5, it can absolutely directly read the Excel, and then, and then it can do what it does, it does, it interacts with the Excel by using, by writing Python code, which goes in, gets manipulated.
+
+So you won't need to do this anymore.
+
+There's a lot. What that big this big file was.
+
+All the information you have to do to the Excel spreadsheet.
+
+And part of that, too, was to match it up to access, you know, when you import an access file.
+
+So there was a lot of that.
+
+We're concerned delta data for new grades, okay?
+
+So will we be primarily using Claude for the system?
+
+No, no, no, no.
+
+You would use Claude to author the system.
+
+Right.
+
+And it will probably be, um, probably be Python-based.
+
+And so...
+
+So when we dump the information in...
+
+Where are we jumping it into?
+
+What are we dumping it into?
+
+How can we be certain that it would be purple compliant?
+
+So, um, or would we have to do the dumping grades locally because of that?
+
+So if it's running in our instance of AWS, then that would be for compliance.
+
+Okay.
+
+Do we have to have that checked at all?
+
+Yeah, you can...
+
+Yeah, you can...
+
+But if but AWS is already certified for compliant. And Vanderbilt.
+
+And you go to VID.
+
+It's like boxes.
+
+Right.
+
+So you go to VUI, you go to Masood.
+
+Uh huh.
+
+You know?
+
+He's actually in my class.
+
+Yeah, and why do we ask him, just quietly for some space?
+
+No, no, don't even say all right, no, you can say, All right, so we want to set this up, and so it's for compliant, because they're not...
+
+I mean, yeah.
+
+See you got to.
+
+I know we've talked about having, like, I've been wondering about getting clawed as, like, for the department, but we would have to go through Claude for universities.
+
+Because there is like a specific claude for universities that you could get, you have to like tell them.
+
+Oh, Claude is writing the code, though, right?
+
+I understand that.
+
+Yeah.
+
+But just like I was saying, for Claude, for instance, that if you wanted to, so right now, there's nothing in here that says that you would need to use Claude to interact with the data.
+
+Right?
+
+If you, but yeah, could.
+
+It would be useful if you want to do some sort of analysis, right?
+
+So, hey, go and look at this and then, you know, it could, but you don't need that.
+
+Right.
+
+So this really is, is clawed is, Claude is working with, actually what you've already given it is probably enough for it to be the authoring.
+
+Cool.
+
+And that ludge done with us.
+
+And then clod's done.
+
+And then it's all, it's all Python base.
+
+Okay, great.
+
+It's a WS, uh, as opposed to back end of access.
+
+Right, right?
+
+To do this.
+
+Okay.
+
+And that back end of access was sitting in SharePoint.
+
+Well, that's how we got to...
+
+No, it was on a network drive.
+
+On a network?
+
+And that network drive was for compliant, or secure, or whatever. According to Vanderbilt. That's how we got away with that.
+
+Okay.
+
+So, to figure out.. To really specify, and this is something you and I might have to do again, to really specify how we need the data cleaned, to move from a kwali form, or a...
+
+Now, that's, so long as the structure doesn't change, that's gonna be handled.
+
+All of that data transport...
+
+What you mean by structure?
+
+Okay, well koale is a form.
+
+Right.
+
+So you're getting data in a form, unless I form changes, you can absolutely just...
+
+How does that form, how will Claude know, oh, student ID is, be you not ID?
+
+And, you know, like, we had all these matchy, matchy things in our relationship.
+
+Which is fine.
+
+So long as if you have that specified someplace, then we can probably even read those files.
+
+Yeah, that's what I mean.
+
+We'll probably have to relog at that because we just, I think the reason we're doing all that manipulation was because it wasn't...
+
+Clean.
+
+So the next thing, and this will be sort of a separate, but maybe we can do it now.
+
+A conversation about what you, about what you want, what tests you want to have.
+
+Like, what do you what do you want to validate?
+
+Yeah.
+
+You know, because we know a lot of that member was like, remember those classes would get lost and people wouldn't.
+
+Yeah, there's a lot of stuff.
+
+Um, One of the situations we would run into would be, uh, like Julia was mentioning, the structure of the Excel documents we would receive.
+
+The quality one would be fine because we could just hit download.
+
+But say for the grades, and GPAs from OAS, they, and just this past semester, specifically, they had filtered it in a specific way that had suited them, but it screwed us over.
+
+So we received a different format of the Excel sheet and it kind of screwed everyone.
+
+Okay.
+
+And does that happen?
+
+This is not terrible.
+
+Does it happen frequently?
+
+I mean, this was the first time that it had happened.
+
+Okay.
+
+But, um, because they had someone new in their office.
+
+But you never know, I guess, just the...
+
+You never know. Human, so you never know.
+
+This is where Claude might come in, so you might have, what'll happen is you'll probably want to have a check.
+
+Whenever you have data that's been touched by dirty human hands.
+
+Yes. Then you wanted to check to make sure that it pass your test.
+
+Yeah, before we send before you send it in.
+
+Yeah.
+
+Right?
+
+So you do that, and let's say that something is wrong.
+
+At this point, you might want to use clod, or the clod or clod code, but you could.. Just remove, you could remove just grades, or you could have, you could have code that obfuscates, or just totally randomizes the grades.
+
+So everything else is there, but it randomizes any grades that are in there, you know, and so then you get to use it in clawed.
+
+If we were, if we do have at that point a FRPA compliant, uh, either, you know, clawed enterprise, uh, agreement, whatever, then you don't have to worry about that.
+
+You just upload it in there and say, diagnose and fix.
+
+This is what I expect.
+
+This is what I got.
+
+Do the appropriate mappings.
+
+Right, right.
+
+Make sure that it pass the tests, and let me know when you're done.
+
+Which is what we used to do manually and excel.
+
+Exactly.
+
+So you're saying, who can do that?
+
+Right now, we don't own anything that could do that?
+
+Clock?
+
+Is that safe to do, though?
+
+It's safe to do if you, uh, if you either remove the grades.
+
+But how can we remove the grades?
+
+That's what we want, great.
+
+No, no, I...
+
+Well, no, but that's just for the fixing part.
+
+Oh, because what you're asking Claude for is come up with code that will fix this.
+
+And once it hands the code back to it.
+
+Then you say, run this, put it into our safe place.
+
+Run this locally, then you ingest, it changes, and then it does it.
+
+Because every action that you take with, with Excel, copy, paste because of this and this, can be written in Python.
+
+Right.
+
+And that's what it does.
+
+So really, and I mean, this is just, 'cause Kwali was the same way.
+
+I remember, sometimes they made changes on the form.
+
+That one year we didn't get the courses we wanted.
+
+Remember that?
+
+We have an appointment with them next week, I think.
+
+Yeah.
+
+So all of those?
+
+Yeah.
+
+So we could take literally a sample of the stuff they sent us. Clear out the grades, and say, hey, unsecure thing, test this and tell me if it's what I thought it was.
+
+And if it's not, right code to make it that way.
+
+Thank you for the code.
+
+And now, we put it into a safe place and say, here's the file with everybody's name and grades.
+
+That's it.
+
+Clean it.
+
+Exactly.
+
+That's right.
+
+And that can be true for Excel, Kawali, anytime when you have data that might have been.
+
+Yeah.
+
+And then actually what you can do is actually even better, what you would do is you say, a modify our ingestion, procedures, right?
+
+Modify those.
+
+And so now it will read this new file format.
+
+Yes, yes.
+
+So we've got this nice, big shape.
+
+And this is where the versioning comes in.
+
+It's kind of like, okay, the new version for 2026 is now will read next year, if they change it again, we'll change it again.
+
+Yeah, sometimes you just 2 things.
+
+So yeah, so we have this code that's going to run in a safe place that can accelerate.
+
+We get our grade file or we get any kind of testy file.
+
+And then you run the tests on it.
+
+We take it.
+
+Yeah, we were on the test and we realized, damn it.
+
+So then we can take a sample of it and clear the grade.
+
+Just put zero, whatever.
+
+And then running through an unsecure code, whatever, a non-purple compliant code and just say, no, no, no, no, no.
+
+Because I don't want a new bit of code.
+
+I want them to, I want to modify my big shape thing.
+
+Yeah, that's right, which is, which is, that's where the version comes in, right?
+
+Right.
+
+So then I never have to go to a non-safe place to do this.
+
+No, you don't.
+
+We run a test.
+
+They tell us if it's the right data.
+
+It'll tell us if it's the right format of data.
+
+If it's not, then we say, okay, fix yourself.
+
+We could say, so, and if you don't, so if you, if you say, fix yourself, then that's going to invoke Claude code, let's say.
+
+Oh, and that code.
+
+It adds the unsecure.
+
+Yeah, so that I could be.
+
+And if it is, then let's say that we don't have an enterprise agreement with Claude Co.
+
+We almost certainly will.
+
+But let's say we don't.
+
+Wait, I mean, no, we won't in two weeks.
+
+We gotta get this thing going.
+
+When do we just start this?
+
+November, right?
+
+Yeah, November.
+
+All right, no goody.
+
+Okay.
+
+Yeah, I know.
+
+All right.
+
+All right.
+
+This is our life.
+
+Yeah, no, this is what goes after the year.
+
+We always say we're going to get ahead of it.
+
+We never do.
+
+It could be easy to get a verb a claw anyway.
+
+If, I mean, I'm sure it would be, but let's say that we don't. Which is fine.
+
+Right?
+
+If you don't, then you also ask it to create, you know, here's the structure.
+
+Right.
+
+Yeah, so I create something that will remove the grades or obfuscate the grades in some way.
+
+So you get to see everything about the spreadsheet, but not the grades.
+
+And that's that's fixed code, right?
+
+Um, and and you can, and it may require some some manual work, right?
+
+Because you get this new thing, which is all screwed up.
+
+It doesn't know what that format is, so it can obfiscate it.
+
+And so to do that, you might have to say, okay, great.
+
+Here's all this.
+
+But couldn't we also have a work on a sample?
+
+Yes, you could.
+
+So the sample would be easy enough to manually, obviously, if you if we had to.
+
+Yes, that's right.
+
+Yeah.
+
+Yeah.
+
+Yes.
+
+Yeah.
+
+If you wanted to have the entire thing, you could have Claude write a macro for you that would go and take anything, which was a grade and just randomly replace with another grade.
+
+Yeah.
+
+But also, are the greats the only thing that would be for both?
+
+Well, you might be an ID email address, technically all of that is also...
+
+Well, no, well, we can we can check to see.
+
+We would have to check to make sure.
+
+Yeah, but we can find out from VIT what is and what level it is.
+
+Yeah.
+
+And that's, but even, even that, remember, that's, we got to be careful because two, three years ago, they said, why?
+
+Why do you want to know?
+
+And we were almost screwed.
+
+Well, even with that, you can say anything which looks like this, randomly change the number, Commodore ID.
+
+Anything that is an email address, go ahead and randomly change, you know, to this, anything which is great, change.
+
+You know, that's a macro that you can have written for you.
+
+So, I mean, Yeah.
+
+All right, so.
+
+We cross that bridge when we get to it.
+
+Okay, right.
+
+All right.
+
+All right, so, all right.
+
+So this is key.
+
+If you want to make this a little bit, I can make it a little bit of pair.
+
+Yeah, this is true.
+
+Uh huh.
+
+Well, okay, I, uh, will always send Excel.
+
+Yeah, they will.
+
+Okay.
+
+Mm hmm.
+
+I'll make the boring stuff, yay.
+
+Mm hmm.
+
+Push, greasy squirrel.
+
+That's what he used to work on.
+
+Post greasiest squirrel.
+
+And I never could figure out.
+
+Give me post Greasy Squirrel.
+
+Oh, we use that at ISIS for some reason.
+
+Okay, so, yeah, yeah.
+
+Okay.
+
+All good.
+
+Mm hmm.
+
+Okay.
+
+Yeah.
+
+Reimagine workflow. D, d, d, d.
+
+And this is gonna be longer.
+
+Yeah.
+
+Okay, so, I mean, so this is this is that whole thing.
+
+Yep, I believe.
+
+Okay, great.
+
+Okay.
+
+So, now.
+
+How do you want this to run?
+
+Where do you want it to run?
+
+Do you want an AWS?
+
+Do you want it, you need it in 2 weeks?
+
+Yeah.
+
+So do you want it?
+
+Do you want any?
+
+No, only three.
+
+We can push it to three.
+
+Well, do you want it running?
+
+Because you could run it locally, too, if you don't want to mess around.
+
+I mean, we run it locally before the key wash, which took a show long the 1st time, was more than one person has to be able to get to the data.
+
+You know what I mean?
+
+We don't want to share.
+
+And so what we did, like I said, with access is we put, we had a backend, which had most of our tables, and that was on a network drive.
+
+And then Exhale just map to it.
+
+So the XL running on my little laptop, Mac, to that map, to the drive, and the XL running on his laptop, Mac, to the dry.
+
+Okay.
+
+And now we both get to the drive.
+
+Mm hmm.
+
+And that was the way we...
+
+Okay, and we had shared tables within it.
+
+Yeah.
+
+So she could make an update and I would see that.
+
+But now we have to pass this over to Chad and Graham.
+
+And...
+
+It's just not robust.
+
+And you need to pass it over to them this in two weeks?
+
+Yeah.
+
+I mean, ideally.
+
+I mean, we'll be with them, but we don't want to do it again by myself.
+
+I don't want to go.
+
+Yeah.
+
+We want to get it to them, you know.
+
+I'd say 3 weeks because we can put the koala form out there and people can be signing up.
+
+We won't, we don't have to make the assignments until 1st week of November, second week.
+
+The only thing we...
+
+So, the first...
+
+It before Thanksgiving.
+
+The first part of the database is that we need to update the number of graders each professor wants for their class.
+
+Really, that's like the 1st step in the database.
+
+We won't.
+
+And when you say database, access.
+
+So the access.
+
+Okay, great.
+
+All right.
+
+Because you got, you know, for every semester, you've got to say, okay, I want three, you want four.
+
+You know, the draft, the NFL draft?
+
+Right.
+
+We do the draft.
+
+This is a draft process, and it may be the way we step faculty at some point.
+
+Okay.
+
+But that sure did is.
+
+So, that's got to be ready.
+
+When do you?
+
+Wait, I don't want to, um, hire returning graders until their final is over.
+
+Right?
+
+Because we didn't want to do that and that would adjust their wanting to...
+
+When do faculty start making their choices?
+
+So, really, we do have more time, right?
+
+We do have more time than we could be.
+
+Yeah, you're right.
+
+It is not two weeks, because, I mean, we have to get the application out in two weeks.
+
+Okay.
+
+Two or three.
+
+So what parts need concurrent access to the data?
+
+What data is that?
+
+Uh, the, can you pull up, like, the, um, that picture we sent you?
+
+Oh, yeah, yeah, here, let's, uh, that'll be in my preview, and that'll be...
+
+Yeah, it was a it was a preview, I think.
+
+Yeah.
+
+There's one of them.
+
+Okay.
+
+Where?
+
+Okay, well, let me go ahead and get to, here we come.
+
+Come on.
+
+Yeah, yeah.
+
+Um, yeah.
+
+Um, Gosh, let me think, all of them, right?
+
+Student bio, user info.
+
+Oh, I see.
+
+Shamastri D. Um, Well, can you see on yours, what's a back end table?
+
+Here, pull that up for a second.
+
+Yeah, you can see that the back end table were, here we go.
+
+The ones that had to be shared were...
+
+Ew, a lot of them. Faculty feedback, the application, employment records.
+
+Yeah, pretty much everything.
+
+Okay, all right.
+
+There's a few local tables that this would then generate that you're going to send out to that carter would send out or whatever, but really everything.
+
+Hmm.
+
+Yeah, for additions, edits.
+
+Yep, exactly.
+
+Yeah.
+
+All right, I'm gonna see if we can get a solution that would work locally.
+
+Because we know the network drive is safe.
+
+So if there's something where we can both, Yeah, so we did that.
+
+We did something like that.
+
+Okay, yeah.
+
+SQ light.
+
+Mm hmm.
+
+That's my application.
+
+Claude, A, Claude, agent for API calls.
+
+Okay, no server, okay.
+
+Mm hmm.
+
+All right.
+
+Okay.
+
+Okay, that looks fine.
+
+Not suitable for more than 20.
+
+Oh that's fine.
+
+There's at most two to five users.
+
+Okay.
+
+I don't see there anymore.
+
+Yeah.
+
+Okay.
+
+Right, so then it just comes down to what does the interface look?
+
+What does the...
+
+Yeah, what does the interface look like?
+
+Web base desktop.
+
+Yeah, react.
+
+Mm hmm, Mm hmm.
+
+Okay.
+
+Mm hmm.
+
+Well, let's not overstate our Python familiarity.
+
+Yeah.
+
+Okay.
+
+I mean, I can learn, but...
+
+Yeah we'll learn.
+
+And Sam is familiar with Python, so that's good.
+
+If he has a computer.
+
+And then we just have to install this on whoever's using it, but you only have, like, four.
+
+Four, 4, B, yeah. Exactly what we did with this thing.
+
+We just installed it on our 2 computers.
+
+Okay.
+
+Okay.
+
+Oh, that's getting real specific.
+
+Nice.
+
+Concurrent actions, manager?
+
+Okay, okay.
+
+All right.
+
+Uh oh.
+
+And what's the budget for?
+
+Okay.
+
+Uh, all right, so it it...
+
+That really is annoying.
+
+Okay.
+
+Um, Although, we could come up with the money if we have to.
+
+Uh, no, no, this is, this is, it, it...
+
+We just lost everything that happened there.
+
+I don't know why.
+
+We'll find out one moment.
+
+Well, um...
+
+Um...
+
+Yep.
+
+Imagine how, rather, that'd be interesting.
+
+You could do the match for us.
+
+Yeah, I would agree.
+
+Oh, absolutely.
+
+Oh, definitely.
+
+Yeah, but there's still finache.
+
+There is, yeah.
+
+There's no human finesse that I just can't seem to quantify, but I know it when it's wrong, you know what I mean?
+
+Well, now that's up to Graham.
+
+Grand will know when it's wrong.
+
+I don't know how far I could be this, and I need this.
+
+How what?
+
+How active he is in any of this.
+
+He's gonna have to.
+
+Yeah.
+
+But he, he, he, he just let me go.
+
+He didn't do anything last time?
+
+Oh, no.
+
+Okay, he's got to do more.
+
+Which is fine.
+
+I know that he's very busy, and so I...
+
+Right, but Chad will have zero.. Finesse ability.
+
+And that's why I, if I want to get this...
+
+Yeah.
+
+'Cause I will be doing it.
+
+Mm.
+
+They have the HR stuff.
+
+All right, did we get it back?
+
+Yeah.
+
+Good.
+
+So where will we be pasting those?
+
+Uh, we're gonna, we're gonna, we're gonna kick off Claude code, uh, but I'm gonna actually ask it to create a, uh, uh, to do it properly, to create a, uh, uh, GitHub, uh, GitHub repository.
+
+Okay.
+
+So next, I'm going to say, you know, um, uh, Yeah.
+
+So I'll, I'll, I'll give these documents to clog code.
+
+And then we'll say, here's this plant, give me a plan.
+
+Well, 1st of all, go and create a repository, make this a, you know, you know, create everything that's needed.
+
+Um, then come up with a plan, then begin building.
+
+So in order for this to go on my computer, what do I need to do on my computer for this?
+
+For the finished product, or do you actually do the coding?
+
+It would be clod code.
+
+Um, that's, that's where we might want, so I, so I paid the $200 a month uh, max.
+
+So I get all the clod code, essentially, that I want.
+
+Mm-hmm.
+
+You get very light clawed to have like a $20 paid...
+
+No, I don't do that.
+
+Oh, yeah.
+
+Then the problem right now is the access to clod code.
+
+And I think that the easiest way to do it is just, like, off of my account, just get it coded.
+
+Okay.
+
+And then, what could the CCC pay for?
+
+Well, yeah, no, it could.
+
+It could.
+
+Yeah.
+
+And certainly, you know, for, you know, especially if it's like, hey, I want to try it for a month, because there are discussions, and I was, I was just on a, on a call, and, you know, Tracy George, that you're very explicitly said, you know, and, you know, certainly for the CCC, we'll be creating access for cloud code because that's what everyone wants there.
+
+Good.
+
+Yeah.
+
+Okay.
+
+So, So it's creating these, okay, creates, so it's creating, uh, not delusion this time.
+
+Yeah, really.
+
+That's why I asked it to create the documents, but let's see where we're getting to now.
+
+Sorry for you to be scrolling so fast, but...
+
+No, it's okay. At the bottom.
+
+Looks great to me. Magical...
+
+Okay.
+
+Oh, Gail Shapley stairs.
+
+Is it Gail Shapley, which is known to have errors, but we do it because it's not NP complete.
+
+Yeah.
+
+Yeah, if you try to get an exact one, you can't do it.
+
+I teach cash app.
+
+That's what it chose.
+
+There you go.
+
+Okay, students, table, okay.
+
+Don't put...
+
+Yeah.
+
+Actually, Gil Shopley will work, because it's got to be what you call a stable matching, where two people don't really want...
+
+You got them and they got them, but the 2 of you really wanted each other, so we're leaving them.
+
+Gail Shepley avoids that.
+
+So it might be worth it.
+
+Sure.
+
+That'll work.
+
+What's the one that doesn't work as well?
+
+I forget what it's called.
+
+I don't remember.
+
+I haven't gotten that far in my class yet this semester.
+
+Forget you're teaching again.
+
+I am.
+
+How's that going?
+
+Uh, first of all, it show, you know, last year, um, chat had no effect on her class.
+
+It was awesome.
+
+This year, I feel like the class is so transactional.
+
+Yeah.
+
+I give them homework.
+
+They put it into chat, they copy it, they hand it back to me.
+
+I have somebody grade it.
+
+It just goes on and on.
+
+It's so worthless.
+
+I don't know how CS 101 is surviving.
+
+It must drive them crazy.
+
+I barely have anyone come to my office hours anymore.
+
+You know?
+
+That's crazy.
+
+Everybody, the homework average is 91, which is way too high.
+
+The exam average was like an 84, which is more reasonable.
+
+So we keep pushing towards more exams and less homework, but then you lose class time because you have all these exams where people are sitting there quietly writing.
+
+So my disconnect, unfortunately, is I don't do active algorithms research anymore.
+
+So I've got to reach out to some of my friends and my dad.
+
+How are you using chat in your real research?
+
+You're right.
+
+Yes, because that's what you want to do.
+
+Exactly.
+
+Right, but you have to be so careful because chat makes mistakes and basic algorithms.
+
+So...
+
+You know...
+
+A lot of what's important is you never try to prompt just raw, meaning you always have context.
+
+Because it's been trained on everything, including the incorrect algorithm.
+
+Exactly.
+
+So instead, what you do is you load up, you know, the references, the papers, the theoretical, anything which forms the background of that, which would steer it. And give it some way that's, and even describe, you know, what a test would look like.
+
+How do you know that you've written something that's wrong?
+
+Right?
+
+Yeah, so that would be work for the students.
+
+They've got to figure out the test.
+
+They've got to go find the papers.
+
+Go find the papers and then and then how do you know that this is provably correct what it creates?
+
+How would you know?
+
+How would you test it?
+
+And that turns them into really nice, you know, skeptical users.
+
+And in my mind, the trick is we've got to get them out of, well, this is good enough, all the way up to.
+
+I have all of these capabilities.
+
+Now I get to practice to the top of my license.
+
+And and actually then be discerned and design.
+
+And so I know that this is provably correct.
+
+That's that's where they need to be.
+
+But even the proof they can get checked to do.
+
+Um, maybe.
+
+It is.
+
+But even.. Improve this greedy algorithm's correct.
+
+It'll do a greedy proof.
+
+Mm hmm.
+
+Okay, but?
+
+But then that might be wrong.
+
+Well, I mean, I...
+
+Not, I mean...
+
+You know, there's so many subtle.. Nowgirls.
+
+Right, right, right.
+
+But yeah, I mean, that's, you're right.
+
+That's probably what I have to do.
+
+I've got a really, yeah, we've got a change and it just sucks.
+
+And I'm teaching 2 of that course next semester.
+
+I'm like, well, this will be joyful.
+
+Okay, good.
+
+Oh, thank God.
+
+Okay.
+
+That was so good.
+
+Did we get it?
+
+Yes, we did.
+
+I copied it.
+
+I just copied it.
+
+All right.
+
+Let me make sure.
+
+Sorry, it came up with, um...
+
+All right, so I'm going to, I'm going to, sorry, I'm going to start another one.
+
+Okay.
+
+Uh, I just say, uh, take, uh, this and create, uh, uh, separate downloadable, uh, docs for use by Claude.
+
+Code code.
+
+And I might, to keep it on Sonnet, I could do...
+
+Yeah, haiku 45 just came up.
+
+I'll...
+
+I have Max.
+
+I might as well just couldn't.
+
+I noticed that when I got on Claude yesterday, that it wouldn't let me use on at 4.5 without paying for it.
+
+It puts you on haiku 545?
+
+Oh, they didn't.
+
+I could do it on my phone, though.
+
+I can use sign at 4.5 on my phone and I don't pay for it.
+
+But when I did it on my computer, it made me do haiku.
+
+Haiku is very good.
+
+Haiku is the equivalent of GPT 5 and non-thinking mode.
+
+It's very good and it's cheaper than four or five.
+
+It's it's about 20% cheaper than GPT 5.
+
+Um, on the input tokens.
+
+It's 50% of the price on output tokens.
+
+And they're more of.
+
+You need to resolve all this costing.
+
+I mean...
+
+Oh, I know.
+
+What does the costume do to me in a free version?
+
+So the, well, in the free version, 1st of all, everything that you're doing, of course, is shared with them and you're using it for training, uh, or when they want to. Unlike.
+
+Right.
+
+For the paid, unless you opt out, they are also training on it.
+
+Now.
+
+So you have to opt out, but you get so fewer turns, and you don't have, like in the free version, you don't have any access to clawed code.
+
+In the page, you have some access to clod code.
+
+So it shuts me off earlier than...
+
+Yeah, it shuts you off earlier.
+
+But it's like when is Vanderbilt going to come up by the plan of how they're going to start paying for all this?
+
+They're having conversations right now.
+
+Yeah.
+
+I mean, they were talking with Google.
+
+It was sounding good until Google was saying, oh, and yeah, but you have to be on all of our stuff and the other stuff costs.
+
+Yeah.
+
+Yeah.
+
+Um, like what other stuff?
+
+Clot code.
+
+I, I, I, I, I, Google products.
+
+Oh, cool.
+
+All the other Google products.
+
+Yeah, you know, you know how we've been we've been talking without Oracle and we've got to get back to them.
+
+I mean, it's they haven't gone back to us either.
+
+We got to get back to that.
+
+But we need to say, hey, yeah.
+
+Well, you know, Amazon, I think it was a WS, is also not going to the door, and I'm like, we got to figure out what Matt's strategy is as to how we want to engage. With this commission. Want us to use all their stuff for free or a low price.
+
+But we have to pay the pipe burn in some way because other professors from she has to contact me and said, hey, what about this?
+
+And I'm like, oh.
+
+Because I don't know where Max stands on all that.
+
+I know.
+
+I don't know if he knows, either.
+
+I...
+
+And there are multiple moving parts, too.
+
+Yeah.
+
+Yeah, that was...
+
+Choose one.
+
+Sorry.
+
+Well, if you're going to dance with more than one person, you've got to, like, figure out how you're going to navigate.
+
+Right?
+
+I mean, we can't keep it a secret.
+
+Right.
+
+There's like AWS or Google, there's Right.
+
+So the, in terms of the AI, the idea is if they choose something for an enterprise license that is not clawed, then they'll have a carve out in a way for people to use clawed.
+
+They wouldn't be licensing for everybody.
+
+It would still be an enterprise license.
+
+We would still get secured access to it, but it would be for a more limited number of users.
+
+CCC.
+
+And other people who need it.
+
+Right.
+
+But, I mean, think about, for example, uh, the gen AI 1st class.
+
+I know, because for that one, see, for that one, it's going to be like, I mean, Jenny, I 1st class.
+
+See, at some point, see, opening AI is following a fundamentally different model.
+
+Claude code, um, yes, it's for, there are probably going to change the name from Claude code, but really it is, it is, it is a local agent.
+
+So for example, I had a very funny conversation with my TA for my, it was one of our master's students.
+
+And, you know, and I was saying, you know, okay, we need to get everyone's GitHub user a name in the class, and we need to make sure that they're, if they're not already in, that they're in our org.
+
+You can have org and I said, okay, well, you know, I'll just code up and I'll scrape and I'm like, really?
+
+He said, yeah, no, no, that'll be fast.
+
+And I said, use Claude Cody.
+
+I don't need to use Claude code.
+
+And I said, no, no, no, no. Don't understand.
+
+So I was sitting there and I actually said, okay, I start off cloud code, and I said, um, Find the fastest way for me to access all users names for my org here, and then bring them into a JSON object.
+
+And it said, okay, well, you have Claude CLI installed.
+
+Would you like me to do it?
+
+Yes.
+
+Boom, boom, boom.
+
+Done.
+
+Yeah.
+
+And you were gonna spend half a day riding and then scrapeing.
+
+Yeah.
+
+Yeah, but that's, so clogged code is not coding.
+
+Right. Doing.
+
+And, you know, very flexible advanced work.
+
+But is, you know, what is important for our early students?
+
+On the other hand, whenever you introduce those early students to, that's going to be their favorite.
+
+Right, exactly.
+
+But that's what they're going to, but that's the model that Claude, that, that Anthropic is following.
+
+Now, open AI is following, well, no, we're going to have agents.
+
+And you're going to chat with this, or we're going to have agents.
+
+And then, and then, but you're always going to be interacting with this.
+
+And the solution they have for sort of their version of clawed code runs, you know, in a hosted environment, which is not local.
+
+Right.
+
+But the students, when they're building stuff, especially for Jenny I, they're gonna, they're likely gonna be interacting more, like, anthropics model.
+
+Now, these students are not gonna be CCC students necessarily.
+
+So once they get access during the class, what happens when they need class?
+
+I know.
+
+See, now, this is this is why...
+
+It's a godsend, though, that they now have opened up clogged code to the $20 a month.
+
+Yeah, but still, are you there students to pay that?
+
+Yes.
+
+You don't think Vandy will buy it?
+
+Maybe, maybe not.
+
+Mm.
+
+But I think that there may be a hue and cry, but once you realize, okay, that's my solution for doing gnarly things and dealing with gnarly data and solving gnarly problems.
+
+Like my computer is slow.
+
+Why?
+
+Yeah.
+
+Well, let me, would you want me to access this?
+
+Okay, great.
+
+Let me diagnose it.
+
+Okay, now it's fixed. 20 a month.
+
+How many students are gonna be in the class?
+
+How many students are gonna be in class?
+
+I mean it's 35 students.
+
+I would assume, in our first class.
+
+Probably 20 bucks a month.
+
+Yeah.
+
+If you if you covered it.
+
+Right.
+
+But what I'm really concerned about is when they leave.
+
+Right, well, I was wondering, if you covered it, it would be easier to maybe find a way to cut it off.
+
+Right, right, right, right, right.
+
+But they're gonna want actually, like, the whole point is that when they leave, they're like, oh, now I'm empowered in my history class.
+
+Well, then maybe.. They'll take over the charges.
+
+No, but I wonder, well, you know what?
+
+This is something for people above a story about it.
+
+They need just to learn about it.
+
+Can we offer that clash in the fall?
+
+I yeah, I can teach it.
+
+Okay, we gotta do that thing.
+
+Okay, we gotta get this baby going.
+
+Yep.
+
+Yep.
+
+All right.
+
+No, I love it.
+
+Because I really want to see how many people sign up for it.
+
+That's what I want to say.
+
+I know.
+
+I'm gonna make the wait list huge.
+
+I'll send that to the class.
+
+I know everybody would want to date it.
+
+I'll be...
+
+All right.
+
+Oh, it's still working.
+
+It is, yeah.
+
+So right, yeah.
+
+Because, yeah, we gotta.. Get that for you on the books.
+
+I feel like that could be tough, though, for having a student come in, wanna take this class of things, we say you're gonna have to pay 20 bucks a month, though.
+
+It's a textbook.
+
+For the direction of the class.
+
+For the rest of your life, though.
+
+Well, they're going to be something.
+
+That's up to them.
+
+And yes, and are they going to be paying something through the rest of their life?
+
+Yes, they will.
+
+Well, let's just let them worry about it.
+
+We got to tell them this is what's coming.
+
+That's how anthropic earns has 700000000 in revenue.
+
+Wow, nice.
+
+And they're like the 3rd runner.
+
+We, uh, so we'll just, we'll just, the profess will learn this truth and then we'll decide because, of course, what about people who are on Destination Vanderbilt or Vanderbilt, Opportunity Vanderbilt.
+
+Right.
+
+Who's gonna pay for theirs, you know?
+
+Right.
+
+Yes.
+
+Does she go in your book?
+
+Good point.
+
+Well, I mean, I guess I'm making figure out how to do it, but this will be something somebody has to figure out, not us.
+
+But the sooner they know about it, the better.
+
+Creating perfect compliance and security requirements document.
+
+So this is what this is doing right now.
+
+It's going through that big, long document that you created and creating, right, creating specific documents that are named, that Claude code will know what to access.
+
+So, Oh, wow.
+
+Right?
+
+And, um, I'd love to get started.
+
+I mean, now we're out of time.
+
+But, I mean, we can go a little bit longer.
+
+I'd love to set up a time for us to actually, maybe outside of the AI Friday, to actually just do this because I also want to try out some things like subagents.
+
+Yeah.
+
+So, Claude is one agent which is handling everything, but you can create subagents, you can say, take all of these tasks, work in them parallel.
+
+Or have one which is always fired and works when you create a new code, go ahead and run it through.
+
+The agent which does the FRPA compliance check.
+
+Or does the, you know, does, you know, runs all the tests.
+
+Yeah.
+
+Because then you don't have cross-contamination.
+
+You don't have a single long context because you saw what happened when it's so long.
+
+Well, oh, I just ran this test, and I'm running this test, and, you know, it's just like, instead it's like, okay, my job is a test.
+
+Mm-hmm.
+
+You passed, you failed.
+
+I need to report in this way.
+
+Yeah.
+
+And then you have another age.
+
+So I mean, that that's really the modern day way to do it.
+
+What we need to do, in the meantime, then, is look at the, at least last year's forms.
+
+So we know what we think the data's going to look like.
+
+And then what test would we run?
+
+Did show and show get a shine tear?
+
+Did show and show end up on the faculty list?
+
+You know, there's little things that.
+
+Yeah, ending up on the faculty list.
+
+It was a big one.
+
+Yeah.
+
+You make it all the way to the preference sheet.
+
+And that is, that's perfect.
+
+So those kinds of tests, and you can specify them in English, of course.
+
+And what'll happen is it will code them up into unit tests or other types of tests that it will run.
+
+So we could do that this for before our next meeting?
+
+Mm-hmm.
+
+Whenever you want to do that.
+
+All right.
+
+I'll be back on Friday, but it doesn't have to be Friday.
+
+Are you going away next week?
+
+No.
+
+Okay.
+
+You said you'll be back on Friday.
+
+I like, Where are you the rest of them?
+
+Well I'm usually here on Thursdays.
+
+Oh, yeah, yeah, yeah, yeah.
+
+But me and chat are switching.
+
+I'll be here on Friday, but I can come.
+
+Yeah, Jesse, why don't you send us some time so you can meet in the room and figure it out?
+
+Okay, that sounds good.
+
+And then in the meantime, we can look, because we have an appointment.
+
+We're getting an appointment for the quality form.
+
+Yeah, I haven't responded yet.
+
+Okay, so we'll meet with them.
+
+I'll need to make sure.. That and Graham want to join?
+
+I mean, I don't have to join.
+
+I don't know if grandma want to join.
+
+Do you have sample data?
+
+Yes.
+
+Okay, so if you can be sampled data, then we'll put that into the subdirectory here and say sample data, and we'll just need to have, so I need the sample data, and then I need to have a document describing what that sample data is.
+
+Yep.
+
+And then let Claud had it.
+
+What exactly do you mean by sample data?
+
+Which part of the process?
+
+Yeah, the raw that would run through the whole process or, yeah, so applications, which we have, student grades, which we have, because they have to get matched.
+
+You know, the different files that all have to come together, student grades.
+
+Yeah, I have all the data.
+
+Yeah, we have everything, so we and we'll just make some smaller files and also scrub the grades on those by hand.
+
+So it...
+
+No.
+
+Would you be.. Would we want?
+
+Okay, yeah.
+
+If you scrub the grades...
+
+Yeah, just for the test, we can do it ourselves.
+
+Get rid of the grades.
+
+You know, make up some fake, grade data, because we need some.
+
+So we need, like, applications.
+
+We don't need bios, right?
+
+Because bios are built from applications.
+
+Okay, so here we go.
+
+So we have now...
+
+Mm hmm.
+
+Um...
+
+We have the quick start guide for...
+
+Oh, cute.
+
+Okay.
+
+So this is instructions for Claude.
+
+Okay.
+
+Replace a fragile Microsoft Access database.
+
+Oh, it's very forever.
+
+Yeah, very fragile.
+
+Clarify requirements, inflammation, order, start here.
+
+That's so stupid when it does the weeks.
+
+Basic API.
+
+It's so used to things being done in weeks and it's like, okay, yeah.
+
+Yeah, we're not doing it.
+
+Exactly.
+
+We don't add that time.
+
+Okay.
+
+So that's just the quick start guide as a guidance for, okay, and then we have, um, project overview, database schema.
+
+That's interesting.
+
+Recreate the fall shine midge.
+
+Yeah.
+
+Yeah, that'd be good.
+
+Yeah.
+
+Although, what'll be interesting is they run Gail Shapley, the matching algorithm, it'll be interesting to see what the match is.
+
+Yeah, yeah.
+
+But the key to that would simply be to everybody make it.
+
+So here's the interesting thing.
+
+I saw that it was mentioning, um, playwright.
+
+Mm.
+
+Playwright is, uh, will actually go and do these, so it actually pulls up a browser or actually acts as a user. Point, click, drop down, enter data.
+
+So it tests it as a user interface.
+
+Cool.
+
+Like I said, we would be doing it.
+
+Is what you're saying?
+
+No, no, playwright would be doing it.
+
+Right, right.
+
+I mean, it would play, it would play your part. Play our role.
+
+Yes.
+
+Okay, run tests often.
+
+Okay, after every feature, after we commit, okay, come in.
+
+Don't start back.
+
+Yes.
+
+Okay.
+
+Yeah, we've done that before.
+
+Yeah.
+
+Hard-coded stuff.
+
+Don't trust the algorithm without false 2024 test. 80% match.
+
+Okay.
+
+Yeah, it doesn't have to be exactly how we match it.
+
+The key is, did everybody make it through to the end?
+
+That's usually our problem is some people just don't make it.
+
+Okay, this is all right.
+
+Yeah.
+
+Files are lovely.
+
+File structure.
+
+Okay, no, yeah, okay.
+
+Well, the file structure of what it wants you to, of what it create.
+
+Okay.
+
+Okay.
+
+Check the recommendation.
+
+Okay, great.
+
+Yeah, there we go.
+
+Okay.
+
+All right.
+
+Cool.
+
+This is good.
+
+So, what's what, if we have data...
+
+So, here, let me show you what clog code looks like, okay?
+
+Um, so, uh, cloud code is command line.
+
+So, um...
+
+So if we did, so we're going to start a terminal here.
+
+Uh, and actually, let me do a new terminal.
+
+New window.
+
+Okay, great.
+
+And I get bigger.
+
+Mm hmm.
+
+So, we do want to go into projects.
+
+I should have done that, yeah, documents.
+
+Uh, CD project.
+
+I used to teach, um, DOS.
+
+And people had to learn how to change directories, list directories.
+
+Really?
+
+Okay, I'm gonna do, um...
+
+I'm gonna do grade match.
+
+Mm hmm.
+
+We'll just do that just to...
+
+Why is I not doing auto complete at well?
+
+Okay, great.
+
+So we're in.
+
+Mm hmm.
+
+Um...
+
+Oh, make dirt.
+
+It's not like I've been doing this for 50 years.
+
+Mm hmm.
+
+And that's why I didn't do the auto complete.
+
+Mm hmm.
+
+Great.
+
+Okay, now, I start a claw here.
+
+Mm hmm.
+
+Okay, actually, though I might want to, um, I'll start up Claude here and then I'll add in those things a little bit later.
+
+You'll see what it looks like.
+
+Claude actually works in the command line window.
+
+Okay.
+
+Um, And, uh, so, you know, so it's gonna read any file.
+
+So I actually, I do, I don't, I do want to exit right here because I want to move all those things into it and then I do want to kick it off and so it can, uh, begin that work.
+
+So let me go to, um, Let's see, so I need to go to documents.
+
+Let's see.
+
+Let me let me go and download all these.
+
+So, uh, Okay, so download.
+
+Download.
+
+Okay, it's gonna make me do that.
+
+Download.
+
+Download.
+
+I'm at four, five, download.
+
+Six, seven.
+
+Okay, great.
+
+Okay, great.
+
+Wonderful.
+
+Okay, now, uh, let's see.
+
+So, we're gonna go to the downloads.
+
+Okay, great.
+
+So here's all of those, lovely.
+
+Okay, great.
+
+I'm gonna come up with, I'll just move this up here, and we're gonna go do documents, projects, and, uh, yeah, greater match.
+
+Terrific.
+
+And we're just going to take all of these and we're going to drop them right in here.
+
+Lovely.
+
+And now we're gonna start up clawed code again.
+
+Oh, here we go.
+
+Okay.
+
+So now we're gonna sort of clod.
+
+All right, I'm gonna say yes, continue.
+
+Mm hmm.
+
+Okay.
+
+Uh, which one was it?
+
+Mm hmm.
+
+Oh, it's newly.
+
+Do you know that you can get caught clot code or just the 20 bucks a month?
+
+Thank you.
+
+Yep.
+
+It just is very limited in what, you know, it would take a while to build.
+
+But, yeah.
+
+She was trying to figure out in what order it's gonna build this stuff, or...
+
+So it's, uh...
+
+And you can actually...
+
+I forgot what the command is, but you can actually look and see everything that it's generating.
+
+But sometimes it's thinking, sometimes it's actually going, you know, so there we go.
+
+So this is, you notice that it generated all this and you didn't show it.
+
+Yeah.
+
+Mm-hmm.
+
+And then it went through all of our documents.
+
+Mm hmm.
+
+We won.
+
+It's still doing the weekend.
+
+We have single data.
+
+Uh huh.
+
+Yeah, do you want sample data requests from?
+
+There we go.
+
+See, this is Yep.
+
+And the actual assignments.
+
+Mm-hmm.
+
+And then the Shampo Excel files.
+
+Exactly.
+
+And those are the ones we'll clean.
+
+Yeah.
+
+Yeah.
+
+Okay.
+
+Yeah, no, okay, yeah, and we'll, and we'll be able to answer, we'll be able to answer those.
+
+Oh, see?
+
+And still, you know, and you just get repository and I'll say, I might actually go ahead and say, um, Yeah, database layer, phase to phase.
+
+This is excellent.
+
+Yeah.
+
+Yeah.
+
+Okay, great.
+
+Cool.
+
+Yep, so I'm going to say, um, Where do you want?
+
+You want it under the, uh, data science, or, because we have a data science org.
+
+Yeah, I mean...
+
+Or do you have another...
+
+Do you know where you are?
+
+Do you have like a, we have no idea where we went.
+
+Do we have a think we have a CCC or do I?
+
+Don't think so either.
+
+We just want it where Graham and, uh, what's his name?
+
+Chad can ultimately get to it.
+
+So wherever she's gonna be in.
+
+Yeah, it doesn't matter where, just...
+
+We just need access to it.
+
+And it can be moved later, right?
+
+All this can be moved.
+
+Yes.
+
+We would still have access to it, right?
+
+Yeah, oh, yeah, absolutely.
+
+No, you had full access to it.
+
+I just have to now remember, uh, so it's, this one, yeah.
+
+So there we go.
+
+So that is our org.
+
+Mm hmm.
+
+Um, A great one?
+
+Yes.
+
+Okay.
+
+How important is it when I have to, like, give it an identity?
+
+I, I, I read.
+
+Not at all anymore.
+
+That's what I thought, because I noticed you never did it.
+
+Yeah, not, not, not, not when you have the thinking models, and especially with this, because you're already, especially when you're dealing with agent, it already has a bunch of, of, and then you, and then you can create subagents that you do give more of an identity to, and you say, you are this, you are doing this.
+
+But the more you move into the thinking models, the more that actually disrupts the thinking.
+
+Under sure.
+
+Yeah.
+
+Okay, um...
+
+Mm hmm.
+
+Just coming up with different words.
+
+Yeah, I know. Hilarious.
+
+Yeah, exactly.
+
+Who read that?
+
+So it's riding all that, which is great, and not gonna upload it.
+
+You can see that's like 5000 tokens.
+
+So like we're, you know, we're born, we can be burning through the tokens.
+
+And that's that's where that's why with the free one, um.
+
+Yeah, we wouldn't even gotten close.
+
+Yeah.
+
+Which is hoping, hopefully the department could...
+
+I would think so.
+
+That's right.
+
+I mean, I mean, because, I mean, you know, how much would you Well, 1st of all your time, you would not have had time to do it.
+
+And, you know, you try to pay a student to do it.
+
+We tried that.
+
+We could find anybody to build it.
+
+Yeah, I mean, but that's gonna be, um, I don't know who's later, I have to pull for that, though.
+
+What, you get money?
+
+Mm hmm.
+
+I mean, I do think it'll be a department thing.
+
+It'll ultimately end up going up to the school anyway, 'cause that's where their money comes from.
+
+But Graham should initiate the request.
+
+Well, even just for the staff. And doing this.
+
+Mm hmm.
+
+Like, I wonder if I'd have to run, I'd have to talk to Gretchen.
+
+Yeah I guess so.
+
+But then, I don't know if she would have to talk to Matt, but...
+
+Well, I mean, probably, I Corey will probably intercept it, but at some point it'll all end up up there.
+
+Okay.
+
+What the heck?
+
+I'm not trying to edit that.
+
+Thank you.
+
+Shmoo Shang.
+
+Yeah?
+
+Okay.
+
+And this is just now moving all this stuff into get up.
+
+Yeah, exactly.
+
+Right.
+
+Yeah.
+
+And that's where it's ultimately gonna be built.
+
+That's right.
+
+Well, that's where we'll be mirror.
+
+The local repository is just going to be mirrored there.
+
+That's where we'll be able to put in issues.
+
+So when we actually do this work, I'm going to say, hey, now create issues.
+
+Okay.
+
+So here's the full plan.
+
+Your plan is great, but create it as issues, do branching, do, you know, so follow that so everything's versioned up there.
+
+So that's why that we'll do it.
+
+Uh.
+
+Cool.
+
+Okay.
+
+So it got all figured out.
+
+Here you go.
+
+So here's your repub.
+
+Nice.
+
+All right.
+
+And this is where everything will go.
+
+Mm hmm.
+
+This is where all the issues will be.
+
+Mm hmm.
+
+Um, you'll probably want to change the license.
+
+It assumed an MIT license.
+
+Built with love by Vanderbilt in science.
+
+See, that's what makes it a great read me.
+
+Yeah, it's a great baby.
+
+All right.
+
+Okay.
+
+So anyway, so we got to get our data together.
+
+Yep.
+
+So you can see what it looks like.
+
+Exactly.
+
+That it.
+
+All right, let's post last year's data.
+
+Okay. 

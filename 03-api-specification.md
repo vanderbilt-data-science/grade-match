@@ -381,12 +381,15 @@ POST /matching/run
   "semester": "F25",
   "algorithm": "gale-shapley",
   "options": {
-    "prefer_previous_graders": true,
     "respect_do_not_hire": true,
-    "minimum_faculty_rank": 2
+    "allow_rank_3_assignments": false
   }
 }
 ```
+
+> **Note:** There is no `prefer_previous_graders` option. Returning graders are placed
+> via the REDCap pre-process *before* the matcher runs (see `04-matching-algorithm.md`);
+> previous-grader status never reaches this algorithm.
 
 **Response:**
 ```json

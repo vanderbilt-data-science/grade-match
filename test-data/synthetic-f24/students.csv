@@ -1,0 +1,9 @@
+vunetid,fname,lname,email,overall_gpa,graduation,undergraduate,graduate,do_not_hire
+alice1,Alice,Anderson,alice.anderson@vanderbilt.edu,3.85,S26,false,true,false
+bob2,Bob,Brooks,bob.brooks@vanderbilt.edu,3.80,S27,false,true,false
+carla3,Carla,Chen,carla.chen@vanderbilt.edu,3.90,F26,false,true,false
+david4,David,Davis,david.davis@vanderbilt.edu,3.60,S27,false,true,false
+eve5,Eve,Evans,eve.evans@vanderbilt.edu,3.90,S27,true,false,false
+frank6,Frank,Ford,frank.ford@vanderbilt.edu,3.50,F26,false,true,true
+greta7,Greta,Garcia,greta.garcia@vanderbilt.edu,3.40,S27,false,true,false
+henry8,Henry,Hughes,henry.hughes@vanderbilt.edu,3.70,S27,false,true,false

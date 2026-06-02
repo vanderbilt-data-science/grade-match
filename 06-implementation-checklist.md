@@ -1,9 +1,21 @@
 # Grader Assignment System - Implementation Checklist
 
 ## Timeline Overview
-**Total Duration:** 15 weeks
-**Development:** 14 weeks
-**Handoff:** 1 week
+
+**Driving constraint (Oct 6 working session):** The Fall hiring cycle needs a usable system in **~3 weeks**, not 15. Julie's reaction to the original 15-week plan: "we're not doing it."
+
+**MVP (3 weeks — must hit Fall cycle):**
+- **Week 1:** Backend models + ingestion (Kuali, OAS, REDCap returning graders), schema-validation gate, secure/unsecure two-zone scaffolding (see `07-ferpa-security.md`)
+- **Week 2:** Faculty-proposing Gale-Shapley matcher passes the Fall 2024 **coverage** test (every F24-placed student gets placed somewhere qualifying)
+- **Week 3:** Offer/accept/decline loop via REDCap, manual-override UI (minimal), parallel run against Julie's legacy Access DB
+
+**Post-MVP hardening (timeline flexible):**
+- Real-time multi-user features (Phase 5 below)
+- Full E2E test suite (Phase 6)
+- Documentation, deployment artifacts, training materials (Phase 7)
+- Production handoff (Phase 8)
+
+The phased plan below is preserved as the **post-MVP hardening tail**. Do not block MVP delivery on its completeness.
 
 ---
 
@@ -148,16 +160,17 @@
 ## Phase 3: Matching Algorithm (Weeks 5-6)
 
 ### Gale-Shapley Implementation
-- [ ] Implement core Gale-Shapley algorithm
+- [ ] Implement core **faculty-proposing** Gale-Shapley algorithm
 - [ ] Build student preference list generator
 - [ ] Build faculty preference list generator
 - [ ] Implement tiebreaking logic
-  - [ ] Previous grader bonus
   - [ ] Course grade scoring
   - [ ] GPA consideration
   - [ ] Student preference weight
+  - [ ] (NO previous-grader bonus — returning graders are placed via REDCap pre-process)
 - [ ] Add iteration loop until stable
 - [ ] Implement stability verification
+- [ ] Implement re-match-on-decline loop (post-offer)
 
 ### Constraint Handling
 - [ ] Apply "do_not_hire" flag constraint
@@ -199,8 +212,9 @@
 - [ ] Write unit tests for constraint application
 - [ ] Write unit tests for stability verification
 - [ ] Test with synthetic data (2x2, 3x3, 5x5 scenarios)
-- [ ] **Test with Fall 2024 historical data (TARGET: 80%+ match)**
+- [ ] **Test with Fall 2024 historical data (PASS: every F24-placed student gets placed somewhere qualifying — coverage, not identity)**
 - [ ] Test edge cases (no preferences, all rank 3, etc.)
+- [ ] Test re-match-on-decline loop
 - [ ] Achieve 95%+ code coverage on matching logic
 
 **Deliverable:** Working matching algorithm that passes Fall 2024 validation test.
@@ -394,7 +408,7 @@
 - [ ] Import all Fall 2024 historical data
 - [ ] Run complete matching workflow
 - [ ] Compare results to actual Fall 2024 assignments
-- [ ] **Target: 80%+ match rate**
+- [ ] **PASS CRITERION: every F24-placed student gets placed somewhere qualifying (coverage)**. Identity-match % is reported as a diagnostic only.
 - [ ] Document any discrepancies
 - [ ] Tune algorithm if needed
 - [ ] Re-run until target achieved
@@ -490,8 +504,10 @@
 ## Phase 8: Handoff (Week 15)
 
 ### Training Sessions
+- [ ] Schedule training with Julie (current Access DB owner)
 - [ ] Schedule training with Carter
 - [ ] Schedule training with Graham
+- [ ] Schedule training with Chad (Graham's staff counterpart)
 - [ ] Conduct hands-on training session (2-3 hours)
   - [ ] System overview
   - [ ] Installation and setup
@@ -511,6 +527,7 @@
 - [ ] Re-run until results align
 
 ### Final Approval
+- [ ] Get Julie's sign-off (legacy system owner)
 - [ ] Get Carter's sign-off
 - [ ] Get Graham's sign-off
 - [ ] Address any final concerns
@@ -538,7 +555,7 @@
 - [ ] All Excel imports work correctly
 - [ ] All Excel exports generate proper format
 - [ ] Matching algorithm produces stable assignments
-- [ ] 80%+ match with Fall 2024 historical data
+- [ ] Fall 2024 coverage test passes (all historically-placed students get placed)
 - [ ] Multi-user concurrent access works without conflicts
 - [ ] Real-time updates work across users
 - [ ] All CRUD operations work correctly

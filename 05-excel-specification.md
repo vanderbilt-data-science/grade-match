@@ -1,12 +1,92 @@
-# Grader Assignment System - Excel Import/Export Specification
+# Grader Assignment System - Data Import/Export Specification
 
 ## Overview
 
-The system must import data from various Excel sources and export results in specific formats. All Excel processing uses `openpyxl` library.
+The system imports data from Excel (Kuali for new applicants, OAS for grades) and from **REDCap** (for returning graders and for offer/accept/decline workflow). All Excel processing uses `openpyxl`. REDCap data is fetched via the REDCap API or imported from REDCap CSV exports.
+
+## Versioned Importers (per Oct 6 decision)
+
+Source-system formats drift year over year — OAS shipped a different shape one year and broke ingestion. The fix is **per-year versioned importers**:
+
+- Each importer module is namespaced by year: `app/services/imports/oas_2025.py`, `oas_2026.py`, etc.
+- A **schema-validation gate** runs first on every uploaded file (column presence, types, row-shape). If validation fails, the file is **not** parsed by production code.
+- When schema drifts, build a new year's importer rather than mutating the prior year's. Old years stay runnable for replay (e.g., the Fall 2024 coverage test).
+- Active importer is selected by config: `active_importers = {"oas": "oas_2025", "kuali": "kuali_2025", ...}`
+
+This pattern interacts with the **secure/unsecure two-zone** ingestion architecture documented in `07-ferpa-security.md` — when validation fails, a sanitized sample is sent to a non-FERPA Claude to propose the next year's importer; the proposed code is then run only in the secure zone on real data.
+
+## Course-Number Normalization (canonical format)
+
+The **canonical stored** `course_number` is the **bare digit form** (e.g. `2212`, `3250`),
+matching `02-database-schema.md` and every example below. Source exports vary ("CS 2212",
+"CS2212", "2212"), so **every importer must normalize course numbers to the canonical form
+on the way in** — otherwise grades/applications/rankings silently fail to join to courses
+and students look unqualified (the exact fall-through the Fall 2024 coverage test exists to
+catch). Apply `normalize_course_number()` to every course field in every importer:
+
+```python
+import re
+
+def normalize_course_number(raw) -> str:
+    """Canonicalize a course number to its bare digit form, e.g. 'CS 2212' -> '2212'.
+
+    Strips a leading subject prefix and surrounding whitespace. If a program ever needs
+    cross-subject courses, widen this rule deliberately — do not let raw source strings
+    reach a join key.
+    """
+    s = str(raw).strip().upper()
+    m = re.search(r"\d{3,}[A-Z0-9]*$", s)   # trailing course code (e.g. 2212, 389101F25)
+    return m.group(0) if m else s
+```
+
+Test fixtures must store the same canonical (bare) form. See `test-data/synthetic-f24/`.
 
 ---
 
-## 1. Student Bio Import (Kuali Export)
+## 1. Returning Grader Import (REDCap)
+
+### Source
+
+REDCap project capturing prior-year graders who have signed up to return. This runs **before** the new-applicant matcher (see `04-matching-algorithm.md`).
+
+### Expected Fields
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| vunetid | string | Yes | Student identifier |
+| returning_for_semester | string | Yes | e.g. "F25" |
+| prior_course_number | string | Yes | Course they previously graded |
+| willing_to_return_same_course | boolean | Yes | If false, treat as new applicant |
+| confirmed_by_faculty | boolean | Yes | Faculty agreed to take them back |
+
+### Import Logic
+
+```python
+def import_returning_graders(redcap_csv: str, semester: str) -> ImportResult:
+    """
+    Import returning-grader confirmations from REDCap.
+    Successful returns:
+      - Create a FinalAssignment for (vunetid, prior_course_number) directly.
+      - Decrement target_hiring_number for that course by 1 in the open-slot pool.
+    Returns: ImportResult including the slot-pool delta per course.
+    """
+    ...
+```
+
+### Offer / Accept / Decline (REDCap)
+
+After matching, offers are pushed back into REDCap. Responses flow back in:
+
+| Field | Values |
+|-------|--------|
+| offer_status | `pending` / `accepted` / `declined` |
+| decline_reason | free text (optional) |
+
+Declines trigger the re-match loop documented in `04-matching-algorithm.md`.
+
+---
+
+## 2. Student Bio Import (Kuali Export)
 
 ### Source
 Application system (Kuali) export of student applicants.
@@ -109,7 +189,7 @@ def import_student_bio(file_path: str) -> ImportResult:
 
 ---
 
-## 2. Applications Import (Kuali Export)
+## 3. Applications Import (Kuali Export)
 
 ### Source
 Student course preference selections from application form.
@@ -167,14 +247,17 @@ def import_applications(file_path: str, semester: str) -> ImportResult:
             # Check for existing application
             existing = get_application(vunetid, semester)
             
+            def _norm_choice(v):
+                return normalize_course_number(v) if v not in (None, "") else None
+
             app_data = {
                 "vunetid": vunetid,
                 "semester": semester,
-                "first_course_choice": data.get("1st Choice"),
-                "second_course_choice": data.get("2nd Choice"),
-                "third_course_choice": data.get("3rd Choice"),
-                "fourth_course_choice": data.get("4th Choice"),
-                "fifth_course_choice": data.get("5th Choice"),
+                "first_course_choice": _norm_choice(data.get("1st Choice")),
+                "second_course_choice": _norm_choice(data.get("2nd Choice")),
+                "third_course_choice": _norm_choice(data.get("3rd Choice")),
+                "fourth_course_choice": _norm_choice(data.get("4th Choice")),
+                "fifth_course_choice": _norm_choice(data.get("5th Choice")),
                 "notes": data.get("Notes"),
                 "application_date": data.get("Application Date", datetime.now())
             }
@@ -194,10 +277,14 @@ def import_applications(file_path: str, semester: str) -> ImportResult:
 
 ---
 
-## 3. Course Grades Import (OAS Export)
+## 4. Course Grades Import (OAS Export)
 
 ### Source
-Office of Academic Services (OAS) grade export.
+Office of Academic Services (OAS) grade export. Per the working sessions, Carter asks OAS
+for "their grades in any computer science class, and their overall GPAs" — OAS dumps the
+per-course grades **and** each student's overall GPA together in one export. The overall
+GPA is the highest-weighted term in the matching tiebreaker (`04-matching-algorithm.md`),
+so this importer is the system's source of `overall_gpa`. There is no other GPA source.
 
 ### Expected Format
 
@@ -206,10 +293,11 @@ Office of Academic Services (OAS) grade export.
 | Column Name | Type | Required | Description |
 |-------------|------|----------|-------------|
 | VUNetID | string | Yes | Student identifier |
-| Course | string | Yes | Course number |
+| Course | string | Yes | Course number (bare, e.g. "2212" — normalize any source prefix; see Course-Number Normalization below) |
 | Section | string | No | Section number |
 | Semester | string | Yes | When course taken (e.g., "F24") |
 | Grade | string | Yes | Letter grade (A+, A, A-, B+, etc.) |
+| Overall GPA | number | No | Student's cumulative GPA; repeats per student row. Upserted onto `student_bio.overall_gpa`. |
 
 **Example:**
 ```
@@ -241,11 +329,17 @@ def import_course_grades(file_path: str) -> ImportResult:
             data = dict(zip(headers, row))
             
             vunetid = str(data["VUNetID"]).strip().lower()
-            course = str(data["Course"]).strip()
+            course = normalize_course_number(data["Course"])  # canonical bare form
             section = str(data.get("Section", "")).strip()
             semester = str(data["Semester"]).strip()
             grade = str(data["Grade"]).strip()
-            
+
+            # OAS dumps overall GPA alongside per-course grades; upsert it onto the
+            # student record (repeats per row — last non-null wins).
+            overall_gpa = data.get("Overall GPA")
+            if overall_gpa not in (None, ""):
+                update_student_gpa(vunetid, float(overall_gpa))
+
             # Check if grade record exists
             existing = get_grade_record(vunetid, course, section, semester)
             
@@ -272,10 +366,14 @@ def import_course_grades(file_path: str) -> ImportResult:
 
 ---
 
-## 4. Faculty Rankings Import
+## 5. Faculty Rankings Import
 
 ### Source
-Faculty feedback forms returned after review period.
+Faculty rankings can arrive via **either**:
+- **Excel** — completed feedback forms returned after the review period (current default), or
+- **In-app UI** — faculty click ranks directly in the system (planned post-MVP direction per Sep 5 pt 2). The UI writes the same rows to the same `FacultyRanking` table; downstream matching code doesn't care which path was used.
+
+The Excel import below remains the system of record for MVP.
 
 ### Expected Format
 
@@ -319,7 +417,7 @@ def import_faculty_rankings(file_path: str, semester: str) -> ImportResult:
             data = dict(zip(headers, row))
             
             vunetid = str(data["VUNetID"]).strip().lower()
-            course = str(data["Course Number"]).strip()
+            course = normalize_course_number(data["Course Number"])  # canonical bare form
             faculty_rank = int(data["Faculty Rank"])
             
             # Validate rank
@@ -354,7 +452,7 @@ def import_faculty_rankings(file_path: str, semester: str) -> ImportResult:
 
 ---
 
-## 5. Faculty Feedback Form Export
+## 6. Faculty Feedback Form Export
 
 ### Purpose
 Generate Excel file for each course with list of applicants for faculty to rank.
@@ -455,7 +553,7 @@ def export_faculty_feedback_form(semester: str, course_number: str) -> str:
 
 ---
 
-## 6. Matching Results Export
+## 7. Matching Results Export
 
 ### Purpose
 Export final matching results for review and record-keeping.

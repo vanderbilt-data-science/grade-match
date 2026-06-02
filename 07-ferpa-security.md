@@ -4,6 +4,81 @@
 
 The Family Educational Rights and Privacy Act (FERPA) protects student education records. This system handles personally identifiable information (PII) and must comply with FERPA requirements.
 
+## Architectural Decision: Two-Zone Ingestion (Secure / Unsecure)
+
+The single most important security decision in this project (Oct 6 working session). When upstream source-system formats drift (e.g., OAS changes its Excel shape between years), we **must not** send real student data to any non-FERPA-compliant tool to diagnose the format change. The architecture splits ingestion into two zones:
+
+### Secure Zone (FERPA-compliant)
+
+- Real student data lives here only.
+- Runs on Vanderbilt-managed infrastructure (or trusted local machine).
+- Only audited, version-controlled importer code runs here.
+- All access is audit-logged (see Audit Logging section).
+
+### Unsecure Zone (non-FERPA, used for diagnosis only)
+
+- Used **exclusively** to figure out *how* to parse a file that failed schema validation in the secure zone.
+- Receives **only obfuscated samples** — never real student data:
+  - Grades replaced with placeholder (e.g., all "A"s, or zeros).
+  - Names, VUNetIDs, EmplIDs, emails replaced with synthetic equivalents.
+  - Row count optionally truncated.
+- Used to prompt a non-FERPA Claude (or any general LLM) to produce a candidate importer.
+- The candidate importer is then run **only in the secure zone** against the real file.
+
+### Required Components
+
+1. **Schema-validation gate** — first thing every uploaded file hits. If the file passes, it goes to the production importer. If it fails, it goes to the obfuscation step (never to the LLM).
+2. **Sample obfuscator** — deterministic PII/grade scrubber for failed files. Outputs to a separate `unsecure_samples/` directory with restrictive permissions.
+3. **Importer review gate** — proposed importer code returned from the unsecure zone is committed to the repo (`app/services/imports/{source}_{year}.py`), reviewed, and only then runs against real data in the secure zone.
+4. **Audit log entries** for every obfuscated-sample export and every importer-version activation.
+
+```python
+def handle_ingestion(file_path: str, source: str, year: str) -> IngestResult:
+    """
+    Entry point for any data file ingestion.
+    """
+    if schema_validates(file_path, source, year):
+        # Secure zone — real importer runs on real data
+        return active_importer(source, year).run(file_path)
+
+    # Failed validation: do NOT pass real file to anything else.
+    obfuscated_sample_path = obfuscate_sample(
+        file_path,
+        scrub_fields=PII_FIELDS_FOR[source],
+        scrub_grades=True,
+        max_rows=50,
+    )
+    log_audit_event(
+        action=AuditAction.EXPORT,
+        table_name=f"unsecure_samples/{source}",
+        record_id=None,
+        user_email=current_user(),
+        notes=f"Obfuscated sample exported for format-diagnosis: {obfuscated_sample_path}"
+    )
+    return IngestResult(
+        status="needs_new_importer",
+        sample_for_diagnosis=obfuscated_sample_path,
+        message=(
+            "File did not match the active schema for this source/year. "
+            "A scrubbed sample has been exported. Use it to draft a new importer; "
+            "then run that importer in the secure zone."
+        ),
+    )
+```
+
+A new contributor must never bypass this gate. If you find yourself wanting to paste a real Excel file into a chat or upload it to a third-party tool to "see what's going on" — that is exactly the failure mode this design prevents.
+
+## Non-Integration Policy (Deliberate)
+
+Per Sep 5 working sessions, the following are **deliberately not integrated**, even though they would be technically easy. The reason is approval/permission burden — wiring these up would trigger reviews that delay delivery and may not be reversible.
+
+- **No Brightspace integration** of any kind.
+- **No HR system integration**. I-9 tracking remains a manual field updated by Carter/Graham.
+- **No SSO/SAML** for MVP. Local authorized-users list per `01-project-overview.md` is sufficient at 2–5 users.
+- **No external monitoring / telemetry** that ships data off-machine.
+
+A future contributor must not "helpfully" add any of these without confirming with Julie. The non-integration is intentional.
+
 ## Data Classification
 
 ### Protected Student Information (PII)

@@ -258,20 +258,23 @@ class TestMatchingAlgorithm:
         assert assignments_to_course <= 1
     
     def test_tiebreaking_logic(self, db_session, sample_data):
-        """Test tiebreaker when faculty ranks are equal."""
-        # Create scenario where two students have same faculty rank
-        # But different grades/GPAs
-        
-        # Student A: Previous grader, A grade, 3.8 GPA
-        # Student B: Not previous grader, B+ grade, 3.9 GPA
-        # Expected: Student A wins (previous grader bonus > grade difference)
-        
+        """Tiebreaker when faculty ranks tie: grade, then GPA, then student preference.
+
+        There is NO previous-grader factor — returning graders are placed via the
+        REDCap pre-process and never reach the matcher (see 04-matching-algorithm.md).
+        Mirrors the synthetic eve5-vs-bob2 case (test-data/synthetic-f24/scenario.md):
+        both are faculty rank 1 for the same single-slot course; the higher grade+GPA wins.
+        """
+        # studentA: grade A in course1, 3.90 GPA, course1 is 1st choice
+        # studentB: grade A- in course1, 3.80 GPA, course1 is 1st choice
+        # course1 has one open slot; both are faculty rank 1.
+        # Expected: studentA wins on grade (A > A-) and GPA (3.90 > 3.80).
         setup_tiebreaker_scenario(db_session)
-        
+
         results = run_stable_matching("F25")
-        
-        # Check that tiebreaker was applied correctly
+
         assert results.assignments["studentA"] == "course1"
+        assert results.assignments.get("studentB") != "course1"
 
 
 # tests/test_excel.py
@@ -677,20 +680,22 @@ test.describe('Complete Matching Workflow', () => {
 
 ---
 
-## Critical Test: Fall 2024 Recreation
+## Critical Test: Fall 2024 Coverage
 
 **This is the most important test. If this passes, the system works.**
 
+Per Oct 6 working session, the historical pain isn't who got which course — it's students *falling through the cracks*. The pass/fail bar is **coverage**: every student who was placed in F24 must be placed somewhere qualifying when we replay F24 inputs. Assignment-identity match is reported as a **diagnostic**, not a gate.
+
 ```python
-# tests/critical/test_fall_2024_recreation.py
+# tests/critical/test_fall_2024_coverage.py
 import pytest
 
-class TestFall2024Recreation:
+class TestFall2024Coverage:
     """
-    Recreate Fall 2024 matching results.
-    Target: 80%+ match with actual assignments.
+    Replay Fall 2024 inputs through the new system.
+    PASS: every student who was placed in F24 gets placed somewhere qualifying.
     """
-    
+
     @pytest.fixture(scope="class")
     def fall_2024_data(self, db_session):
         """Load all Fall 2024 historical data."""
@@ -698,58 +703,49 @@ class TestFall2024Recreation:
         import_fall_2024_applications(db_session)
         import_fall_2024_grades(db_session)
         import_fall_2024_faculty_rankings(db_session)
-        
+        import_fall_2024_returning_graders(db_session)  # REDCap pre-process
+
         yield
-        
-        # Cleanup after all tests
+
         cleanup_fall_2024_data(db_session)
-    
-    def test_matching_accuracy(self, db_session, fall_2024_data):
+
+    def test_coverage(self, db_session, fall_2024_data):
         """
-        Run matching algorithm and compare to actual Fall 2024 results.
+        PASS CRITERION: every student placed in F24 gets placed somewhere qualifying.
         """
-        # Load actual Fall 2024 assignments
         actual_assignments = load_actual_fall_2024_assignments()
-        
-        # Run matching algorithm
+
+        # Run the full pipeline: REDCap returning graders are placed first,
+        # then faculty-proposing Gale-Shapley on the open slot pool.
+        place_returning_graders_from_redcap("F24")
         results = run_stable_matching("F24")
-        predicted_assignments = results.assignments
-        
-        # Calculate match rate
-        total = len(actual_assignments)
-        matches = sum(
-            1 for student, course in actual_assignments.items()
-            if predicted_assignments.get(student) == course
+        predicted_placed = set(results.assignments.keys())
+        actual_placed = set(actual_assignments.keys())
+
+        missed = sorted(actual_placed - predicted_placed)
+
+        # Diagnostic only — NOT a gate
+        identity_matches = sum(
+            1 for s, c in actual_assignments.items()
+            if results.assignments.get(s) == c
         )
-        
-        match_rate = matches / total if total > 0 else 0
-        
-        print(f"\n=== Fall 2024 Recreation Results ===")
-        print(f"Total assignments: {total}")
-        print(f"Correct predictions: {matches}")
-        print(f"Match rate: {match_rate:.1%}")
-        print(f"Target: 80%")
-        
-        # Document discrepancies
-        discrepancies = []
-        for student, actual_course in actual_assignments.items():
-            predicted_course = predicted_assignments.get(student)
-            if predicted_course != actual_course:
-                discrepancies.append({
-                    "student": student,
-                    "actual": actual_course,
-                    "predicted": predicted_course,
-                    "reason": analyze_discrepancy(student, actual_course, predicted_course)
-                })
-        
-        if discrepancies:
-            print(f"\n=== Discrepancies ({len(discrepancies)}) ===")
-            for d in discrepancies[:10]:  # Show first 10
-                print(f"{d['student']}: {d['actual']} → {d['predicted']}")
-                print(f"  Reason: {d['reason']}\n")
-        
-        # Assert target met
-        assert match_rate >= 0.80, f"Match rate {match_rate:.1%} below 80% target"
+        identity_rate = identity_matches / len(actual_assignments) if actual_assignments else 0.0
+
+        print(f"\n=== Fall 2024 Coverage Test ===")
+        print(f"Historically placed: {len(actual_placed)}")
+        print(f"Placed by new system: {len(predicted_placed & actual_placed)}")
+        print(f"MISSED (would fall through cracks): {len(missed)}")
+        print(f"Diagnostic — identity-match rate: {identity_rate:.1%}")
+        if missed:
+            print(f"First 10 missed: {missed[:10]}")
+            for s in missed[:10]:
+                print(f"  {s}: applied to {get_application_choices('F24', s)}, "
+                      f"rankings = {get_rankings_for_student('F24', s)}")
+
+        assert not missed, (
+            f"{len(missed)} F24-placed students were not placed by the new system. "
+            f"This is the failure mode the system exists to prevent."
+        )
     
     def test_matching_metrics(self, db_session, fall_2024_data):
         """Verify matching produces reasonable metrics."""
@@ -771,6 +767,32 @@ class TestFall2024Recreation:
         )
         total = sum(results.choice_distribution.values())
         assert (first_or_second / total) >= 0.60, "Too few first/second choice assignments"
+
+    def test_decline_rematch_coverage(self, db_session, fall_2024_data):
+        """
+        FLAGSHIP coverage test: after offers are declined, the re-match loop must backfill
+        the re-opened slots so no remaining qualified applicant falls through. This is the
+        exact failure mode the whole system exists to prevent (declines were handled by
+        hand in the legacy process and students slipped through).
+
+        Driven by the synthetic fixture's Round 2
+        (test-data/synthetic-f24/declines.csv -> ground-truth-declines.csv: bob2 declines
+        3250, henry8 backfills). Wire to real F24 declines when that data lands.
+        """
+        place_returning_graders_from_redcap("F24")
+        run_stable_matching("F24")
+
+        declines = load_declines("F24")                 # e.g. [("bob2", "3250")]
+        results = rematch_on_declines("F24", declines)
+
+        expected_placed = set(load_decline_ground_truth("F24").keys())
+        predicted_placed = set(results.assignments.keys()) | returning_grader_ids("F24")
+
+        missed = sorted(expected_placed - predicted_placed)
+        assert not missed, (
+            f"{len(missed)} students fell through after declines: {missed}. "
+            f"The re-match loop did not backfill the re-opened slot(s)."
+        )
 ```
 
 ---
@@ -859,6 +881,16 @@ npm run test:e2e
 ```
 
 ---
+
+## Subagent-Driven Test Runs
+
+Per Oct 6 working session, Claude Code subagents are used during development to run targeted test suites in parallel — not just to write code. Useful subagent patterns for this project:
+
+- **FERPA compliance subagent** — given a diff, checks that no real PII leaves the secure zone and that audit-log entries are emitted for every PII touch. Runs against staged changes before commit.
+- **Coverage-test subagent** — runs only `tests/critical/test_fall_2024_coverage.py`, reports the missed-students list, and proposes algorithm tweaks. Cheaper to iterate against than the full suite.
+- **Importer-drift subagent** — given an obfuscated sample from the unsecure zone (see `07-ferpa-security.md`), drafts a candidate next-year importer for human review.
+
+These are operated as Claude Code agents (`Agent` tool) from the developer's main session; they do not run in CI. CI runs the full pytest suite below.
 
 ## Continuous Integration
 

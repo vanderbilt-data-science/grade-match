@@ -1,0 +1,487 @@
+What's doing everything?
+
+Yep, I just...
+
+Anything which is not right or anything.. Just go insane.
+
+Yash, definitely the adult multiple sources.
+
+Accessibility, yeah.
+
+Yes.
+
+I want to get rid of all the spreadsheet work.
+
+It's just sitting murderous.
+
+Yeah.
+
+Mm hmm.
+
+And then it kind of...
+
+Mm hmm.
+
+Mm hmm.
+
+So we have...
+
+Nah.
+
+Could it be worded better?
+
+Say what part was okay and...
+
+I'm just looking at returning graders, the rest.
+
+I guess, yeah, the red cap form, they do want us to keep with, stick with that.
+
+They, if we, whatever we do, as long as it's herpa related.
+
+Mm hmm.
+
+I just do Red Cat because it's a simple survey.
+
+Okay.
+
+And it's for a, that's what they will do. Rather than Google forms.
+
+Got it.
+
+Yeah.
+
+Um...
+
+So, right now, so each, every row is a different experimental wealth.
+
+True.
+
+And so over here...
+
+Application crawling...
+
+Talking to others?
+
+Yeah, very yaki right here.
+
+I hate.
+
+Yeah, basically.
+
+It's information.
+
+Move.
+
+Horse preference.
+
+Yeah.
+
+Prashification.
+
+Shouldn't bio...
+
+Exactly.
+
+Grade in Richmond, actually.
+
+Oh, no..
+
+I can't. Similar to OAS.
+
+And we're always gonna have to do that.
+
+We're never gonna be able to back into a gas.
+
+Yeah.
+
+Which is fine.
+
+It just draws more attention to us.
+
+Oh, of course, great.
+
+You're a bunch of BA course, Completion, update, student buyout.
+
+Yeah.
+
+It's fine.
+
+And then, you know...
+
+Per course.
+
+We're getting really good practice in.. In this.
+
+And I think this is pretty cool.
+
+How do you move from idea or problem?
+
+Um, you know, working solution.
+
+How you keep up?
+
+Matching, stable matching.
+
+Yeah, yeah, yeah.
+
+Girl Shapley, I agree.
+
+I think what you guys are doing.
+
+Oh, really?
+
+Yeah.
+
+Really cool.
+
+Like, yeah, that's definitely applying.
+
+Just a text thing, really.
+
+Yeah, I think the one...
+
+Yeah, she's them preference.
+
+Okay.
+
+It's faculty right.
+
+Do not hire.
+
+All these different brass, you know?
+
+Stand it offerslish.
+
+Nice.
+
+For punishment, generate.
+
+You know, get around, like, issues with funding, or...
+
+Yeah?
+
+Help with products.
+
+I 9 compliance.
+
+Exactly.
+
+Yeah.
+
+D. D. Do you, uh...
+
+Huh?
+
+Yeah, good.
+
+Seems like good, good.
+
+Good, good, good.
+
+We have a number of practice.
+
+It's the morning.
+
+We never really did much with the pastry lab.
+
+Do you vision that we might?
+
+We've had music management.
+
+Yes.
+
+Okay.
+
+I would say, leave it in there.
+
+Yeah, I do.
+
+'Cause we do get one or two semesters.
+
+Mm hmm.
+
+Historical data maintenance, yeah?
+
+Current structure, student bio, course detail.
+
+So I'm just gonna assume all this is right.
+
+To be determined, shut up.
+
+So, venue.. Technical...
+
+Kind of hosting.
+
+From access to post Greasy Squirrel.
+
+We used to call that coast greasy squirrel.
+
+I learned that at one point, like, how to do it at one point.
+
+Yeah, that's fine.
+
+Restful.
+
+Okay, whatever.
+
+Do they have it yet?
+
+So we do have them come as well.
+
+Um, I mean, it doesn't really need to integrate into bright space.
+
+And again, we get in trouble for that.
+
+That will be manual.
+
+We do have personal music.
+
+We just want a place to keep track of it.
+
+And we don't want to integrate into university HR system.
+
+No way.
+
+No, no, no.
+
+Um, okay.
+
+Building a system.
+
+OAS data and board export does have to be through Excel.
+
+Because, again, we can't backend any of these security FRPA, role based.
+
+Maybe not as music as you might...
+
+Yes?
+
+We don't want to actually integrate into bright space HR or HR.
+
+Hotel, tell it to current...
+
+Yeah.
+
+Yeah.
+
+Remove anything having to do with bright space and with HR.
+
+Yeah.
+
+And you can just say it, you know, we want to remove.
+
+And you can just say it 'cause I'm recording you right there.
+
+Okay.
+
+I'm gonna do that.
+
+Yeah, so remove any integration with bright space or HR.
+
+We want to keep track of the I 9.
+
+We want to keep track of bright space enrollment, but we're going to have to do that manually.
+
+Because once you start back ending, then people ask questions.
+
+So you want to keep it, yeah.
+
+Oh, okay, yeah, you want to keep it?
+
+It's very hard to backend in a bright space.
+
+Right, robots.
+
+Yeah, yeah.
+
+Yeah.
+
+Yeah.
+
+Yeah.
+
+Matching part?
+
+Oh, yeah, yeah.
+
+Oh, who gets the priority?
+
+First party, new graders match, via stable matching.
+
+Yeah, I mean, technically, faculty usually gets priority, but he did a migration from access.
+
+Yeah, that's easy enough.
+
+Those are all big Excel sheets.
+
+Normalized redundant data, yeah.
+
+I mean, we're not, yeah. Conversation so long.
+
+There shouldn't be much of that in there. Context, you know, getting...
+
+Yes, keys need to be fixed.
+
+Missing constraints.
+
+New table set, faculty rankings...
+
+Things that help.
+
+Yeah, true.
+
+Application.
+
+I need too much in history.
+
+Because ultimately, that...
+
+You wouldn't have to interact with the faculty.
+
+You can tell the faculty their table is ready, or...
+
+Well, and then the fact that it will go somewhere. And start clicking off things.
+
+And then the data's in there.
+
+And then, somehow, Chad gets a notification when the faculty's done.
+
+Meet people.
+
+You know, and nothing has to change hands.
+
+Especially in research.
+
+Nice.
+
+Nice.
+
+Like that Windows system.
+
+Yeah.
+
+That's not on the internet.
+
+Yeah, nice.
+
+Yeah.
+
+I quite literally.. My fresh screenshots.
+
+Yeah, click.
+
+Yeah, on, like, you know?
+
+But, yeah.
+
+How do you connect if you can?
+
+Like...
+
+Yeah, so we don't want any of this.
+
+We don't want direct bright space.
+
+API integration.
+
+We don't want to automate it on 9 verification.
+
+We.. Performance evaluations?
+
+Yeah, sure, I do.
+
+We don't want performance evaluation integration.
+
+You sign in right here, and it's gonna get it and brought in.
+
+We don't need a mobile app for students.
+
+Nothing in the future enhancements.
+
+We don't need anything in the future enhancements.
+
+So that's what we're starting to build with...
+
+Someday, we might want an analytic dashboard for department hat.
+
+I would agree.
+
+That would be helpful.
+
+You never know.
+
+Gotcha would probably...
+
+Okay.
+
+Stuff like...
+
+Oh, wow.
+
+Yeah.
+
+All right.
+
+All right, tell us what we need, 'cause I've got to go to my next appointment.
+
+What do we need to do next?
+
+So we told it the few things we didn't want.
+
+Okay, that's great.
+
+So, what I'm gonna do is, you're gonna go to your next appointment, but I'm going to include all the comments that you just made.
+
+Yeah.
+
+Into here.
+
+Yeah.
+
+And then what we're gonna do is, uh, do you think, let me ask you this.
+
+Is there information about the tables or the solutions that you have?
+
+Right, that are in your access database, that you think we need to have a fully described system, or were the screenshots of the table relations sufficient?
+
+I have...
+
+Well, I don't know if this would be helpful, but I have a Word document that Julie and I worked on, kind of describing how to navigate the access database.
+
+That would be hugely helpful.
+
+Oh, yeah, we have a huge document, then.
+
+Okay, then that's fantastic.
+
+Yeah.
+
+So I would say, I'll put this in.
+
+Well iterate on this one more time, just add that.
+
+But then we get that document.
+
+Yeah.
+
+And then we put that in, and then I think we're ready to build.
+
+Okay.
+
+We'll see how it goes.
+
+So I would say we'll build maybe next week, or some other.
+
+Yeah, yeah, yeah, yeah, yeah.
+
+Okay, cool.
+
+All right, thank you.
+
+Excellent.
+
+I feel hopeful.
+
+This is great.
+
+I feel like I don't have to watch any more YouTube videos. 

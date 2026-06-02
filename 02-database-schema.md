@@ -41,9 +41,10 @@ CREATE TABLE student_bio (
     graduation TEXT,                 -- e.g., "S27"
     undergraduate INTEGER,           -- -1 = yes, 0 = no
     graduate INTEGER,                -- -1 = yes, 0 = no
+    overall_gpa REAL,                -- cumulative GPA, sourced from the OAS export (see 05-excel-specification.md)
     current_applicant BOOLEAN DEFAULT TRUE,
     do_not_hire BOOLEAN DEFAULT FALSE,
-    previous_grader BOOLEAN DEFAULT FALSE,
+    previous_grader BOOLEAN DEFAULT FALSE,  -- DISPLAY ONLY (shown on faculty feedback form); NOT a matcher tiebreaker
     notes TEXT,
     i9_completed BOOLEAN DEFAULT FALSE,
     semester_of_i9_completion TEXT,

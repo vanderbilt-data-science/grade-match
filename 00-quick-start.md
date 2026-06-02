@@ -6,7 +6,7 @@ A replacement for a fragile Microsoft Access database used for assigning ~150 gr
 
 ## Key Success Metric
 
-**The Fall 2024 Recreation Test:** The system must match 80%+ of historical Fall 2024 assignments when given the same input data. If this test passes, the system works.
+**The Fall 2024 Coverage Test:** When given Fall 2024 input data, the system must place every student who was actually placed in F24 into *some* qualifying assignment. Per stakeholder decision (Oct 6 working session), the historical failure mode is students falling through the cracks — **not** mismatches against the F24 assignment list. So the test is coverage, not assignment identity. A secondary "% identical to F24" metric is reported for diagnostics only.
 
 ---
 
@@ -29,13 +29,18 @@ Before starting implementation, request from the user:
   - Faculty feedback form (blank and filled examples)
 
 ### 2. Clarify Requirements
-Ask the user:
 
-- [ ] How many concurrent users? (affects SQLite WAL tuning)
-- [ ] Network deployment or local-only?
+**Resolved from working sessions (Sep 5 + Oct 6, 2025):**
+- Concurrent users: **2–5** (local install, SQLite WAL is sufficient)
+- Deployment: **local-first**. AWS/Vanderbilt FERPA-compliant hosting is a deferred option.
+- Timeline: **~3 weeks to MVP** for the Fall hiring cycle.
+- Returning graders: handled via **REDCap**, not the matcher. Kuali handles new applicants.
+- Faculty rankings can come back via Excel *or* an in-app UI (UI is the future direction).
+
+Still ask the user:
 - [ ] Do they have the old Access database for migration?
-- [ ] Any special matching rules not documented?
-- [ ] Timeline - when is next hiring cycle?
+- [ ] Any special matching rules beyond what `04-matching-algorithm.md` describes?
+- [ ] Exact date of next hiring cycle close (drives the 3-week target).
 
 ---
 
@@ -217,13 +222,13 @@ Without WAL mode, concurrent access will fail. Test this early with two users si
 Don't trust the algorithm until:
 - [ ] Simple 2x2 test passes
 - [ ] Constraint tests all pass
-- [ ] **Fall 2024 test passes (80%+ match)**
+- [ ] **Fall 2024 coverage test passes** (every historically-placed student gets placed somewhere qualifying)
 
-If Fall 2024 test fails at 60%:
-1. Check if data import was correct
-2. Verify tiebreaking logic matches actual decision process
-3. Look at discrepancies - is there a pattern?
-4. Talk to Carter/Graham about manual override patterns
+If Fall 2024 coverage test fails:
+1. Check if data import was correct (especially returning-grader REDCap import)
+2. Identify which students slipped through and why (no qualified courses? all rank-3?)
+3. Verify constraint logic isn't over-pruning
+4. Talk to Julie/Carter/Graham about manual override patterns from F24
 
 ### 3. Excel Import Robustness
 
@@ -321,8 +326,11 @@ if student.vunetid == "smithj1":
 
 ### ✅ Do: Use configuration
 ```python
-if student in get_previous_graders():
-    score += PREVIOUS_GRADER_BONUS
+# Tunable weights live in MatchingConfig (see 04-matching-algorithm.md), not in code.
+# (There is NO previous-grader bonus — returning graders are placed via REDCap before
+# the matcher runs and never reach this scoring path.)
+score += grade_to_numeric(grade) * config.grade_weight
+score += gpa * config.gpa_weight
 ```
 
 ---
@@ -330,7 +338,7 @@ if student in get_previous_graders():
 ### ❌ Don't: Trust the algorithm without Fall 2024 test
 You'll ship a system that makes wrong assignments.
 
-### ✅ Do: Run Fall 2024 test and achieve 80%+ match
+### ✅ Do: Run the Fall 2024 coverage test — every historically-placed student gets placed somewhere qualifying (identity-match % is a diagnostic only)
 
 ---
 
@@ -388,7 +396,7 @@ Users will get frustrated.
 **Phase 3 (Matching):**
 - [ ] Algorithm produces stable matchings
 - [ ] All constraints enforced
-- [ ] **Fall 2024 test passes (80%+ match)**
+- [ ] **Fall 2024 coverage test passes**
 - [ ] Metrics are reasonable
 - [ ] Tests pass
 
@@ -498,7 +506,7 @@ grader-system/
 
 ## Remember
 
-1. **Fall 2024 test is THE test** - If it passes at 80%, you're good
+1. **Fall 2024 coverage test is THE test** - If every F24-placed student gets placed somewhere qualifying, you're good
 2. **WAL mode is mandatory** - Without it, concurrent access fails
 3. **Test with real data ASAP** - Sample data hides problems
 4. **Error messages matter** - Users aren't developers
@@ -524,9 +532,8 @@ If really stuck, ask user:
 
 ## Success Looks Like
 
-**Week 6:** Matching algorithm passes Fall 2024 test (80%+ match)
-**Week 10:** UI is functional, users can import and run matching
-**Week 13:** All tests pass, ready for production
-**Week 15:** Carter and Graham using system successfully
+**MVP (3 weeks):** Matching passes Fall 2024 coverage test, REDCap returning-grader + Kuali new-applicant ingestion works, offer/decline loop functional, parallel run with legacy Access DB validates results. Carter, Graham, and Chad can operate the system for the Fall cycle.
+
+**Post-MVP:** UI polish, real-time multi-user, full FERPA secure/unsecure-zone ingestion, comprehensive E2E suite, deployment artifacts.
 
 **Good luck! You've got comprehensive specs - now execute systematically.**
